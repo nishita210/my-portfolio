@@ -10,7 +10,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BLUE='#2f7fbb';
 
 /* ---------- the character sheets, cut into puppet parts (sheet px -> local px with F) ---------- */
-const DIR='assets/surfer/';
+const DIR='surfer/';
 const F=0.3;
 const PARTS={"surf_wave":[43,235,1448,682,434,205],"surf_rider":[581,238,486,616,146,185],"surf_armR":[789,362,206,116,62,35],"surf_armL":[530,352,202,167,61,50],"surf_pony":[551,256,194,125,58,38],"surf_marks":[515,426,50,48,15,14],"surf_splashL":[513,597,87,52,26,16],"surf_splashR":[987,707,67,62,20,19]};       /* name: [x0,y0,w,h,pw,ph] in sheet px (w,h) and sprite px (pw,ph) */
 const FOOT={"surf":[840,850]};         /* view: [x,y] the point the view is anchored on, in sheet px */
