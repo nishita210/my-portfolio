@@ -3,42 +3,294 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reimagining care using the natural environment — Nishita Gupta</title>
-<meta name="description" content="Space design | System design, 2025. Reimagining care using the natural environment.">
+<title>Re-imagining care using the natural environment — Nishita Gupta</title>
+<meta name="description" content="Service and space design for NHS Scotland: a nature-inspired toolkit that helps patients feel calm in GP clinic waiting rooms. Told step by step, from the first research to the empathy map.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏄</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FEF8F2;--ink:#0E1832;--sl:#495365;--ln:#E4DCD0;--acc:#F0904F;--acc2:#FBE0CC;--ghost:#F9D3B9;--stat:#0E1832;--pk:#E9A7C6;--mk:#FADBE5;--pd:#B23A72;--or:#F0904F;--cb:#394CC4;--gn:#D7E6CF;--gd:#2F7D4F;--hand:"Caveat",cursive}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg) radial-gradient(#d8d0c4 1px,transparent 1px) 0 0/28px 28px;color:var(--ink);font:400 16px/1.65 Figtree,system-ui,sans-serif}
+img{max-width:100%;display:block}a{color:inherit}
+.pbar{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:40}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:4px;background:rgba(254,248,242,.92);border:1px solid var(--ln);border-radius:999px;padding:5px;backdrop-filter:blur(8px)}
+.nav a{padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:500;font-size:14px}
+.nav a.on{background:var(--ink);color:var(--bg)}
+.shell{max-width:1140px;margin:0 auto;padding:110px 24px 80px;display:grid;grid-template-columns:172px minmax(0,1fr);gap:44px}
+main{min-width:0}
+/* rail */
+.side{position:sticky;top:110px;align-self:start;font-size:14.5px}
+.side h3{font:600 24px/1 var(--hand);margin:0 0 14px;color:var(--sl)}
+.side ol{list-style:none;margin:0;padding:0;position:relative;display:flex;flex-direction:column;gap:12px}
+.side ol::before,.side ol::after{content:"";position:absolute;left:10px;top:11px;width:2px}
+.side ol::before{bottom:11px;background:var(--ln)}
+.side ol::after{height:calc((100% - 22px)*var(--prog,0));background:var(--ink);transition:height .25s}
+.side a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--sl);position:relative;z-index:1;white-space:nowrap;height:22px}
+.side a i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--ln);font:normal 600 10.5px/18px Figtree;text-align:center;color:var(--sl);transition:.25s}
+.side a.done i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.side a.on{color:var(--ink);font-weight:600}.side a.on i{background:var(--acc);border-color:var(--ink);color:var(--ink);transform:scale(1.18)}
+.hl{margin-top:24px;display:flex;gap:8px;align-items:center;font:500 13px/1.2 Figtree;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:9px 13px;cursor:pointer;transition:.2s}
+.hl::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--pk);border:1.5px solid var(--ink)}
+.hl[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mc .hl{background:var(--bg)}.mc .hl[aria-pressed=true]{background:var(--ink)}
+/* type */
+h1{font-size:clamp(34px,5vw,56px);font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:8px 0 14px;max-width:14em}
+h2{font-size:clamp(24px,3vw,34px);font-weight:400;line-height:1.18;letter-spacing:-.01em;margin:0;max-width:24em}
+mark{background:linear-gradient(transparent 58%,var(--mk) 58%);color:inherit}
+.bc,.sub{color:var(--sl);margin:0}.sub{font-size:18px;max-width:34em}
+.lab{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:0 0 14px;padding:6px 13px;border-radius:999px;background:var(--mk)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:1px solid var(--ln);margin:26px 0;padding-top:16px}
+.k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sl)}.v{margin-top:2px}
+.dots{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:26px;font:600 20px var(--hand)}
+.dots a,.dots span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font:600 16px Figtree;transition:transform .2s}
+.dots a:hover{transform:translateY(-4px) scale(1.08)}.dots a.on{outline:2px solid var(--ink);outline-offset:3px}
+.herow{background:var(--acc);border-radius:24px;padding:clamp(14px,3vw,34px) clamp(14px,3vw,34px) 0;overflow:hidden}
+.herow img{border-radius:14px 14px 0 0;width:100%;height:auto}
+/* at a glance */
+.glance{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:14px;margin-top:70px}
+.gc{position:relative;border:1.5px solid var(--ink);border-radius:20px;padding:20px 20px 22px;background:var(--c)}
+.gc.pk::after,.gc.ac::after{content:"\2192";position:absolute;right:-24px;top:24px;width:34px;height:34px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);display:grid;place-items:center;font:600 17px/1 Figtree;z-index:2}
+.gc h4{font:600 24px/1 var(--hand);margin:16px 0 8px;color:var(--sl)}
+.gc.pk{--c:var(--mk)}.gc.ac{--c:var(--acc);box-shadow:5px 5px 0 var(--ink)}.gc.gn{--c:var(--gn)}
+.gc b{display:block;font:600 28px/1 var(--hand);margin-bottom:10px}
+.gc p{margin:0;font-size:16px;line-height:1.55}
+.gc ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.gc li{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;line-height:1.4}
+.gc li::before{content:"";flex:none;width:9px;height:9px;margin-top:7px;border-radius:50%;background:var(--ink)}
+.gc li a{text-decoration:none}.gc li a:hover{text-decoration:underline}
+.gc li em{font:normal 600 11px/1 Figtree;margin-left:6px;padding:3px 6px;border-radius:999px;background:var(--bg);border:1px solid var(--ink);vertical-align:2px;white-space:nowrap}
+.mc{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.mc b{font:600 26px/1 var(--hand);margin-right:4px}
+.mc a{background:var(--mk);border:1.5px solid var(--ink);border-radius:999px;padding:5px 13px;font-size:14px;line-height:1.35;text-decoration:none}
+.mc a:hover{background:var(--acc)}
+.mc .hl{margin:0 0 0 auto}
+.intro{margin:58px 0 0;font:600 26px/1.2 var(--hand);color:var(--sl)}
+.key{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;margin:14px 0 0;font-size:14px;color:var(--sl)}
+.kp{border:1.5px solid var(--ink);border-radius:999px;padding:4px 13px;color:var(--ink);font-weight:500}
+.kp.p{background:var(--mk)}.kp.s{background:var(--acc)}.kp.o{background:var(--gn)}
+/* steps */
+.step{margin-top:clamp(64px,9vh,104px);scroll-margin-top:90px;transition:opacity .3s}
+.sh{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.sh h2{font-weight:600;letter-spacing:-.015em}
+.n{flex:none;min-width:1.5em;font:600 clamp(80px,9.5vw,118px)/.8 var(--hand);color:var(--ghost);letter-spacing:-.02em;user-select:none}
+.phase{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--pd);margin:4px 0 7px}
+.lead{color:var(--sl);font-size:18px;max-width:38em;margin:0 0 26px}
+.evs{display:grid;gap:16px;margin:0 0 26px;grid-template-columns:var(--cols,1fr);align-items:start}
+figure{margin:0}
+.evs img,.a img{border-radius:16px;border:1px solid var(--ln);background:#fff;width:100%;height:auto}
+figcaption{font:600 21px/1.15 var(--hand);color:var(--sl);margin-top:7px}
+/* the ledger */
+.led{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:6px 22px}
+.r{display:grid;grid-template-columns:124px minmax(0,1fr);gap:4px 22px;padding:13px 0;border-top:1px dashed var(--ln);align-items:start}
+.r:first-child{border-top:0}
+.r>b{font:600 25px/1.1 var(--hand);color:var(--sl);padding-top:2px}
+.r p{margin:0}
+.r.dec{padding:12px 0 14px}.r.dec>b{color:var(--ink)}
+.r.dec>div{background:var(--acc);border:2px solid var(--ink);border-radius:14px;padding:13px 17px;box-shadow:4px 4px 0 var(--ink);margin-right:5px;font-weight:600;font-size:18px;line-height:1.4}
+.r.pr>b{color:var(--pd)}.r.why>b{color:var(--cb)}.r.out>b{color:var(--gd)}
+.pt{border-left:4px solid var(--pk);padding-left:14px}
+.r.out p{position:relative;padding-left:26px}
+.r.out p::before{content:"";position:absolute;left:3px;top:.45em;width:12px;height:7px;border-left:3px solid var(--gd);border-bottom:3px solid var(--gd);transform:rotate(-45deg)}
+.fl{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.fl li{background:var(--mk);border-radius:999px;padding:5px 13px;font-size:14.5px;line-height:1.35}
+.q{font:600 25px/1.2 var(--hand);color:var(--ink);margin:0 0 10px;padding-left:14px;border-left:4px solid var(--pk)}
+/* numbers at a glance */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.stat{background:var(--acc2);border-radius:18px;padding:18px 20px 20px}
+.stat b{display:block;font:600 clamp(30px,3.6vw,46px)/1 Figtree,system-ui,sans-serif;color:var(--stat);letter-spacing:-.02em}
+.stat span{display:block;margin-top:9px;font-size:15px;line-height:1.35;color:var(--stat);font-weight:500}
+/* the story */
+.story{margin:2px 0 0}
+.story p{margin:0 0 18px;font-size:18px;line-height:1.7;max-width:40em}
+.story .turn{max-width:none;background:var(--acc);border:2px solid var(--ink);border-radius:14px;padding:13px 18px;box-shadow:4px 4px 0 var(--ink);margin:6px 0 22px;text-wrap:balance;font-weight:600;font-size:19px;line-height:1.45}
+.story .turn:first-child{margin-top:0}
+.story .fl{margin:0 0 20px}
+.story .q{margin:0 0 16px;font-size:27px}
+.hook{margin:24px 0 0;font:600 27px/1.2 var(--hand);color:var(--sl)}
+.hook::after{content:" \2193";color:var(--pd)}
+.dc .story{margin-top:2px}
+/* my part */
+.mine{display:flex;gap:14px;align-items:flex-start;margin:16px 0 0;padding:13px 18px;border-radius:16px;background:var(--mk);border:1.5px solid var(--ink);font-size:16px;line-height:1.5;transition:box-shadow .3s,transform .3s}
+.mine p{margin:0}
+.mine span{flex:none;font:600 24px/1 var(--hand);transform:rotate(-3deg);background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:10px}
+.mine.team{background:none;border:1.5px dashed #c9c2b7;color:var(--sl)}
+.mine.team span{background:none;color:var(--sl);padding:6px 0;transform:none}
+body.showmine .step:not(.has-mine) .evs,body.showmine .step:not(.has-mine) .led,body.showmine .step:not(.has-mine) .story,body.showmine .step:not(.has-mine) .dc{opacity:.32}
+body.showmine .mine:not(.team){box-shadow:0 0 0 5px var(--acc)}
+.evs,.led,.dc,.story{transition:opacity .3s}
+/* decision rows with before / after */
+.dc{margin-top:34px}
+.dc h3{font:600 30px/1 var(--hand);margin:0 0 14px}
+.dc h3 i{font:normal 600 12px Figtree;letter-spacing:.14em;text-transform:uppercase;color:var(--sl);margin-right:10px;vertical-align:3px}
+.ba{display:grid;grid-template-columns:minmax(150px,.62fr) 54px minmax(0,1.7fr);gap:6px;align-items:center;margin:0 0 16px}
+.dc.solo{display:grid;grid-template-columns:minmax(170px,230px) minmax(0,1fr);gap:0 24px;align-items:start}
+.dc.solo h3{grid-column:1/-1}
+.dc.solo .ba{margin:0}
+.ba.solo{grid-template-columns:1fr}
+.tag{display:inline-block;font:600 20px/1 var(--hand);padding:4px 11px;border-radius:10px;margin-bottom:8px}
+.b .tag{background:#ECE6DA;color:var(--sl)}.a .tag{background:var(--gn);color:var(--gd)}
+.b img{transform:rotate(-2deg);border:6px solid #fff;border-radius:6px;box-shadow:0 10px 22px -12px rgba(14,24,50,.55);aspect-ratio:1/1.05;object-fit:cover;width:100%}
+.qc{transform:rotate(-1.5deg);background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:14px 16px;box-shadow:4px 4px 0 var(--pk)}
+.qc .q{font-size:22px;margin:0;border:0;padding:0}
+.qc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px;line-height:1.35}
+.qc li{display:flex;gap:8px}.qc li::before{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--or)}
+.ar svg{width:100%;height:auto;stroke:var(--pk);fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.a img{aspect-ratio:16/10;object-fit:cover}
+/* outcome */
+.outc{margin-top:clamp(90px,14vh,150px)}
+.outc h2{margin:0 0 26px}
+.mets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.met{border-radius:20px;padding:22px;background:var(--acc);border:1.5px solid var(--ink)}.met:nth-child(2){background:var(--acc2)}.met:nth-child(3){background:#F9D77E}
+.met b{display:block;font-size:clamp(38px,5vw,58px);font-weight:600;line-height:1;letter-spacing:-.02em}.met span{display:block;margin-top:8px;font-size:15px}
+.mnote{font:600 21px/1.2 var(--hand);color:var(--sl);margin:10px 0 0}
+.refs{font-size:14px;color:var(--sl);margin-top:36px}.refs a{display:block;margin-top:4px;overflow-wrap:anywhere}
+.next{display:flex;gap:14px;flex-wrap:wrap;margin-top:60px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+.btn.g{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.glance{grid-template-columns:1fr}.gc.pk::after,.gc.ac::after{display:none}}
+@media(max-width:600px){.nav a{padding:8px 11px;font-size:13px;white-space:nowrap}}
+@media(max-width:900px){
+ .shell{grid-template-columns:1fr;padding-top:90px}.side{display:none}
+ .strip{grid-template-columns:1fr 1fr}.mets{grid-template-columns:1fr}
+ .evs{grid-template-columns:1fr!important}
+ .r{grid-template-columns:1fr;gap:2px}.r>b{font-size:23px}.led{padding:4px 16px}
+ .ba{grid-template-columns:1fr;gap:4px}.dc.solo{grid-template-columns:1fr;gap:4px}.ba.solo{grid-template-columns:minmax(150px,260px);margin-bottom:16px}.ar{width:54px;transform:rotate(90deg);margin:6px 0 6px 40px}
+ .b{max-width:260px}
+ .n{font-size:64px;min-width:1.25em}.sh{gap:8px}
+ .story p{font-size:17px}.story .turn{font-size:18px}.hook{font-size:25px}
+ .mine{flex-direction:column;gap:8px}
+ .mc .hl{margin:6px 0 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* --- NHS: orange accent, ink text on it --- */
+:root{--pt:#F9D3B9}
+.gc.pk::after,.gc.ac::after{display:none}  /* no arrow badges between the three cards */
+/* highlighted parts in the project orange: heading marker + the Highlight my part dot */
+mark{background:linear-gradient(transparent 58%,rgba(240,144,79,.6) 58%)}
+.hl::before{background:var(--acc)}
+.mc a{background:var(--acc);font-weight:600}
+.mc a:hover{background:var(--acc2)}
+/* text runs the full width of the column */
+.story p,.lead{max-width:none}
+@media(min-width:700px){
+ .story p,.lead{text-align:justify;text-wrap:pretty}
+ .story .turn{text-wrap:wrap;text-align:left}
+}
+.nolead .sh{margin-bottom:28px}
+.evs figure.c{margin-inline:auto}
+/* four co-design photos in one box, each with its words */
+.pflow{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,2.4vw,28px);background:var(--pt);border-radius:22px;padding:22px clamp(14px,2.4vw,26px) 18px;margin:0 0 26px}
+.pf{position:relative;margin:0;text-align:center}
+.pf img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:0;box-shadow:0 10px 14px rgba(120,60,20,.22)}
+.pf figcaption{margin-top:12px;font:600 20px/1.15 var(--hand);color:var(--ink)}
+/* the four instruments */
+.pils{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:2px 0 0}
+.pils.four{grid-template-columns:repeat(4,1fr)}
+.pil{border:1.5px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.pil{background:var(--acc2)}
+.pil b{display:block;font:600 19px/1.25 Figtree,system-ui,sans-serif}
+.pil span{display:block;font-size:15.5px;line-height:1.55;margin-top:8px;text-align:left}
+/* outcome */
+.ofig{display:grid;grid-template-columns:1fr;gap:18px;margin:26px 0 26px;align-items:start}
+.ofig .col{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.ofig figure{margin:0}
+.ofig img{border-radius:16px;border:0;background:none;width:100%;height:auto}
+.ofig figure:nth-child(1) img{border-radius:16px 16px 0 0}
+.nobg img{border:0;border-radius:0;background:none}
+.ocards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.oc{border-radius:20px;padding:22px;background:var(--acc2);color:var(--ink);border:1.5px solid var(--ink)}
+.oc i{font:normal 500 13px ui-monospace,monospace;opacity:.8}.oc b{display:block;font-weight:600;font-size:22px;line-height:1.2;margin:6px 0 6px}.oc span{display:block;font-size:15px;line-height:1.5}
+@media(max-width:900px){
+ .pils,.pils.four,.ocards{grid-template-columns:1fr}
+ .pflow{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){.ofig .col{grid-template-columns:1fr}}
+</style>
 </head>
-<body class="case">
-<div class="cursor" id="cursor" aria-hidden="true"></div>
+<body>
+<div class="pbar" aria-hidden="true"></div>
+<nav class="nav"><a href="index.html">Nishita Gupta</a><a class="on" href="index.html">Work</a><a href="about.html">About</a><a href="cv.html">CV</a></nav>
 
-<header class="nav">
-  <a class="nav-name" href="index.html">Nishita Gupta</a>
-  <nav>
-    <a href="index.html#projects-list">Projects</a>
-    <a href="index.html#contact">Contact</a>
-    <a href="cv.html">CV</a>
-  </nav>
-</header>
+<div class="shell">
+<aside class="side" aria-label="The story">
+<h3>The story</h3>
+<ol><li><a href="#s1"><i>01</i>Shared knowledge</a></li><li><a href="#s2"><i>02</i>Co-design</a></li><li><a href="#s3"><i>03</i>The toolkit</a></li><li><a href="#s4"><i>04</i>User testing</a></li><li><a href="#outcome"><i>&#10003;</i>Outcome</a></li></ol>
+<button class="hl" type="button" aria-pressed="false">Highlight my part</button>
+</aside>
 
-<main class="case-body">
-  <a class="back" href="index.html#projects-list">Back to the work</a>
+<main id="top">
+<p class="bc">Service and space design</p>
+<h1>Re-imagining care using the natural environment</h1>
+<p class="sub">The project aims to develop a meaningful relationship with nature and purposefully connect it with care in the NHS, by creating a nature-inspired toolkit that helps patients feel calm in GP clinic waiting rooms through playful design interventions.</p>
+<div class="strip"><div><div class="k">Role</div><div class="v">Service design<br>Space design</div></div><div><div class="k">Stakeholder / client</div><div class="v">NHS Scotland<br>Opencast</div></div><div><div class="k">Project skill</div><div class="v">Co-design</div></div><div><div class="k">Team</div><div class="v">Group</div></div></div>
+<div class="herow rv"><img src="healthcare/n-hero.webp" alt="A GP clinic waiting room with plants, a wooden planter, warm lamps and a nurse talking to a child and a grandmother" width="1600" height="900"></div>
 
-  <!-- The sheet carries the project's own title, so ours is for screen
-       readers and search results only. -->
-  <h1 class="sr-only">Reimagining care using the natural environment</h1>
-  <p class="case-meta">Space design | System design · 2025</p>
+<section class="glance rv" aria-label="The short version">
+<div class="gc pk"><b>Where it started</b><p>Early research across NHS Scotland, from care systems to GP burnout, showed burnout as an everyday challenge. The GP waiting room, the first point of contact, was overwhelming, noisy and cluttered.</p></div><div class="gc ac"><b>What we built</b><p>A nature-inspired toolkit for GP clinic waiting rooms: easy to implement, low maintenance and looked after by the people who use the space.</p></div><div class="gc gn"><b>Where it landed</b><p>A calmer waiting room, with plants, warm lamps, a book corner and a multisensory nature wall that make waiting playful.</p></div>
+</section>
+<div class="stats rv"><div class="stat"><b>4</b><span>co-design instruments used with stakeholders</span></div><div class="stat"><b>2</b><span>groups on the empathy map: patients and staff</span></div><div class="stat"><b>1</b><span>toolkit for the GP waiting room</span></div><div class="stat"><b>3</b><span>looks for the room: plants, warm lamps and a book corner, and a nature wall</span></div></div>
+<div class="mc"><b>My part, highlighted in the story</b><a href="#s1">Research: trend analysis</a><a href="#s2">Co-design</a><a href="#s2">Stakeholder interview</a></div>
 
-  <img class="case-sheet" src="cases/healthcare.webp" alt="Case study: a nature-inspired toolkit for NHS GP waiting rooms"
-       width="1160" height="3575" decoding="async">
+<article class="step rv has-mine" id="s1" data-step>
+<div class="sh"><div class="n" aria-hidden="true">01</div><div><p class="phase">Research</p><h2>We started by <mark>building on shared knowledge</mark>.</h2></div></div>
+<p class="lead">Early research started on a Miro board. We explored the care system, GP burnout and the broad context of NHS Scotland.</p>
+<div class="evs" style="--cols:1fr;max-width:640px;margin-inline:auto"><figure><img src="healthcare/n-miro.webp" alt="A Miro board mapping NHS Scotland, with clusters for GP burnout, NHS forest, preventive care and nature" width="1144" height="1123" loading="lazy"></figure></div>
 
-  <nav class="case-next">
-    <a class="btn" href="agri-tech.html">Next: Agri-Tech</a>
-    <a class="btn btn-ghost" href="index.html#contact">Get in touch</a>
-  </nav>
+</article>
+<article class="step rv has-mine" id="s2" data-step>
+<div class="sh"><div class="n" aria-hidden="true">02</div><div><p class="phase">Co-design and brainstorming</p><h2>Then we explored nature-based ideas <mark>with the people who use the clinic</mark>.</h2></div></div>
+<p class="lead">Co-design and brainstorming explored nature-based interventions to reduce friction between the general practice clinic, admin staff and patients.</p>
+<div class="pflow"><figure class="pf"><img src="healthcare/n-mind.webp" alt="A mind map on paper with NHS, Care and Nature at its centre, surrounded by notes and arrows" width="720" height="993" loading="lazy"><figcaption>A mind map of NHS, care and nature</figcaption></figure><figure class="pf"><img src="healthcare/n-collage.webp" alt="Printed nature photos and a stick-figure drawing arranged on a table, with words like sound, water and forest" width="368" height="466" loading="lazy"><figcaption>Collage: nature in photos and drawings</figcaption></figure><figure class="pf"><img src="healthcare/n-ice.webp" alt="A stakeholder icebreaker sheet about nature, with green notes joined by blue lines" width="338" height="480" loading="lazy"><figcaption>Stakeholder icebreaker: nature</figcaption></figure><figure class="pf"><img src="healthcare/n-group.webp" alt="A group of people around a table choosing from printed photo cards during a workshop" width="370" height="480" loading="lazy"><figcaption>Workshop: choosing photos together</figcaption></figure></div>
+<div class="story"><p class="turn">We used four design instruments to get stakeholders talking.</p></div><div class="pils four"><div class="pil"><b>Ice breaker</b><span>An interactive, nature-based question to start an open conversation.</span></div><div class="pil"><b>Conversation through collage</b><span>Encouraging participants to express thoughts and feelings that are otherwise difficult to articulate.</span></div><div class="pil"><b>Love letter to nature</b><span>A letter to nature, to reveal profound insights about what people value.</span></div><div class="pil"><b>Worst idea exercise</b><span>Speculative and deliberately undesirable scenarios, to uncover hidden pain points, challenge assumptions and identify opportunities.</span></div></div>
+</article>
+<article class="step rv" id="s3" data-step>
+<div class="sh"><div class="n" aria-hidden="true">03</div><div><p class="phase">Solution development</p><h2>A <mark>toolkit</mark> that is easy to start and easy to keep.</h2></div></div>
+<p class="lead">The GP clinic waiting room is the first point of contact between staff and patients, and it is an overwhelming, noisy and cluttered space that increases stress levels. So the toolkit is easy to implement and low maintenance, which encourages stakeholders to take care of the plants, and the materials are sturdy and easy to maintain.</p>
+<div class="evs nobg" style="--cols:1fr;max-width:680px;margin-inline:auto"><figure><img src="healthcare/n-toolkit.webp" alt="A cardboard box marked Toolkit with a plant and a glowing sun, surrounded by notes: how nature could be a break, disadvantages of digital solutions, quality of the space, intervene with day-to-day interactions, a toolkit needs a purpose and a place to live in" width="852" height="742" loading="lazy"></figure></div>
+
+</article>
+<article class="step rv" id="s4" data-step>
+<div class="sh"><div class="n" aria-hidden="true">04</div><div><p class="phase">Testing</p><h2>We tested it against <mark>what patients and staff need</mark>.</h2></div></div>
+<p class="lead">We created a patient and staff empathy map to test their needs against the proposed solution.</p>
+<div class="evs" style="--cols:1fr;max-width:760px;margin-inline:auto"><figure><img src="healthcare/n-empathy.webp" alt="An empathy map made of sticky notes in four areas: think and feel, hear, see, and say and do, with design opportunity notes along the bottom" width="1300" height="1069" loading="lazy"></figure></div>
+
+</article>
+
+<section class="outc rv" id="outcome" data-step>
+<p class="lab">Outcome</p>
+<h2>A nature-inspired toolkit that helps patients <mark>feel calm</mark> in the waiting room.</h2>
+<p class="lead" style="margin-top:14px">Playful design interventions turn a noisy first point of contact into a calmer, greener space.</p>
+<div class="ofig"><figure><img src="healthcare/n-outcome.webp" alt="The waiting room render with labels: snake plants, a money plant, lavender, spider plants and caring for plants as a mindful activity" width="1500" height="1035" loading="lazy"><figcaption>The toolkit in the waiting room: what each plant brings</figcaption></figure><div class="col"><figure><img src="healthcare/n-lamps.webp" alt="A concept of warm tone lamps, a comfy chair and a brochure and book corner" width="573" height="706" loading="lazy"><figcaption>Warm lamps, a comfy corner and a book corner</figcaption></figure><figure><img src="healthcare/n-wall.webp" alt="A concept of a multisensory nature wall with textured greens, wooden hexagons and a child playing" width="648" height="879" loading="lazy"><figcaption>A multisensory nature wall</figcaption></figure></div></div>
+<div class="ocards"><div class="oc"><i>01</i><b>Plants that calm</b><span>Snake plants, a money plant, lavender and spider plants, each picked for a reason: low maintenance, a more relaxing room, a lower heart rate and cleaner air.</span></div><div class="oc"><i>02</i><b>Care as an activity</b><span>Looking after plants is a mindful break from worries, and seeing them grow gives staff and patients a sense of purpose.</span></div><div class="oc"><i>03</i><b>A room made for waiting</b><span>Warm tone lamps, a comfy corner, a brochure and book corner, and a multisensory nature wall to play and feel.</span></div></div>
+<nav class="next"><a class="btn" href="agri-tech.html">Next: Agritech</a><a class="btn g" href="mailto:nishita02102@gmail.com">Get in touch</a></nav>
+</section>
 </main>
-<script type="module" src="cursor.js"></script>
+</div>
+
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(e=>io.observe(e));
+const steps=$$('[data-step]'),links=$$('.side a'),ol=$('.side ol'),bar=$('.pbar');
+let tick=false;
+function spy(){
+ tick=false;const y=innerHeight*.4;let cur=-1;
+ steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)cur=i});
+ links.forEach((a,i)=>{a.classList.toggle('on',i===cur);a.classList.toggle('done',i<cur)});
+ if(ol)ol.style.setProperty('--prog',cur<0?0:cur/Math.max(1,links.length-1));
+ const d=document.documentElement,m=d.scrollHeight-innerHeight;
+ bar.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')';
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true});
+addEventListener('resize',spy);spy();
+$$('.hl').forEach(h=>h.addEventListener('click',()=>{const on=document.body.classList.toggle('showmine');$$('.hl').forEach(x=>x.setAttribute('aria-pressed',on))}));
+</script>
+<script src="surfer-runner.js" defer></script>
 </body>
 </html>
