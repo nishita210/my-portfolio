@@ -3,42 +3,367 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Redesigning the future of CNG gas stations — Nishita Gupta</title>
-<meta name="description" content="Service design | Rebranding, 2024. Redesigning the future of CNG gas stations.">
+<title>Redesigning the Future of CNG Gas Stations — Nishita Gupta</title>
+<meta name="description" content="Service design and rebranding for Indraprastha Gas Limited: the brand and service experience of a CNG station, from journey mapping to a future-ready redesign across over 150 stations.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏄</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FEF8F2;--ink:#0E1832;--sl:#495365;--ln:#E4DCD0;--acc:#F0C74B;--acc2:#FBF1CC;--ghost:#F7E3A0;--stat:#0E1832;--pk:#E9A7C6;--mk:#FADBE5;--pd:#B23A72;--or:#F0904F;--cb:#394CC4;--gn:#D7E6CF;--gd:#2F7D4F;--hand:"Caveat",cursive}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg) radial-gradient(#d8d0c4 1px,transparent 1px) 0 0/28px 28px;color:var(--ink);font:400 16px/1.65 Figtree,system-ui,sans-serif}
+img{max-width:100%;display:block}a{color:inherit}
+.pbar{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:40}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:4px;background:rgba(254,248,242,.92);border:1px solid var(--ln);border-radius:999px;padding:5px;backdrop-filter:blur(8px)}
+.nav a{padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:500;font-size:14px}
+.nav a.on{background:var(--ink);color:var(--bg)}
+.shell{max-width:1140px;margin:0 auto;padding:110px 24px 80px;display:grid;grid-template-columns:172px minmax(0,1fr);gap:44px}
+main{min-width:0}
+/* rail */
+.side{position:sticky;top:110px;align-self:start;font-size:14.5px}
+.side h3{font:600 24px/1 var(--hand);margin:0 0 14px;color:var(--sl)}
+.side ol{list-style:none;margin:0;padding:0;position:relative;display:flex;flex-direction:column;gap:12px}
+.side ol::before,.side ol::after{content:"";position:absolute;left:10px;top:11px;width:2px}
+.side ol::before{bottom:11px;background:var(--ln)}
+.side ol::after{height:calc((100% - 22px)*var(--prog,0));background:var(--ink);transition:height .25s}
+.side a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--sl);position:relative;z-index:1;white-space:nowrap;height:22px}
+.side a i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--ln);font:normal 600 10.5px/18px Figtree;text-align:center;color:var(--sl);transition:.25s}
+.side a.done i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.side a.on{color:var(--ink);font-weight:600}.side a.on i{background:var(--acc);border-color:var(--ink);color:var(--ink);transform:scale(1.18)}
+.hl{margin-top:24px;display:flex;gap:8px;align-items:center;font:500 13px/1.2 Figtree;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:9px 13px;cursor:pointer;transition:.2s}
+.hl::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--pk);border:1.5px solid var(--ink)}
+.hl[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mc .hl{background:var(--bg)}.mc .hl[aria-pressed=true]{background:var(--ink)}
+/* type */
+h1{font-size:clamp(34px,5vw,56px);font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:8px 0 14px;max-width:14em}
+h2{font-size:clamp(24px,3vw,34px);font-weight:400;line-height:1.18;letter-spacing:-.01em;margin:0;max-width:24em}
+mark{background:linear-gradient(transparent 58%,var(--mk) 58%);color:inherit}
+.bc,.sub{color:var(--sl);margin:0}.sub{font-size:18px;max-width:34em}
+.lab{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:0 0 14px;padding:6px 13px;border-radius:999px;background:var(--mk)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:1px solid var(--ln);margin:26px 0;padding-top:16px}
+.k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sl)}.v{margin-top:2px}
+.dots{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:26px;font:600 20px var(--hand)}
+.dots a,.dots span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font:600 16px Figtree;transition:transform .2s}
+.dots a:hover{transform:translateY(-4px) scale(1.08)}.dots a.on{outline:2px solid var(--ink);outline-offset:3px}
+.herow{background:var(--acc);border-radius:24px;padding:clamp(14px,3vw,34px) clamp(14px,3vw,34px) 0;overflow:hidden}
+.herow img{border-radius:14px 14px 0 0;width:100%;height:auto}
+/* at a glance */
+.glance{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:14px;margin-top:70px}
+.gc{position:relative;border:1.5px solid var(--ink);border-radius:20px;padding:20px 20px 22px;background:var(--c)}
+.gc.pk::after,.gc.ac::after{content:"\2192";position:absolute;right:-24px;top:24px;width:34px;height:34px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);display:grid;place-items:center;font:600 17px/1 Figtree;z-index:2}
+.gc h4{font:600 24px/1 var(--hand);margin:16px 0 8px;color:var(--sl)}
+.gc.pk{--c:var(--mk)}.gc.ac{--c:var(--acc);box-shadow:5px 5px 0 var(--ink)}.gc.gn{--c:var(--gn)}
+.gc b{display:block;font:600 28px/1 var(--hand);margin-bottom:10px}
+.gc p{margin:0;font-size:16px;line-height:1.55}
+.gc ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.gc li{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;line-height:1.4}
+.gc li::before{content:"";flex:none;width:9px;height:9px;margin-top:7px;border-radius:50%;background:var(--ink)}
+.gc li a{text-decoration:none}.gc li a:hover{text-decoration:underline}
+.gc li em{font:normal 600 11px/1 Figtree;margin-left:6px;padding:3px 6px;border-radius:999px;background:var(--bg);border:1px solid var(--ink);vertical-align:2px;white-space:nowrap}
+.mc{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.mc b{font:600 26px/1 var(--hand);margin-right:4px}
+.mc a{background:var(--mk);border:1.5px solid var(--ink);border-radius:999px;padding:5px 13px;font-size:14px;line-height:1.35;text-decoration:none}
+.mc a:hover{background:var(--acc)}
+.mc .hl{margin:0 0 0 auto}
+.intro{margin:58px 0 0;font:600 26px/1.2 var(--hand);color:var(--sl)}
+.key{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;margin:14px 0 0;font-size:14px;color:var(--sl)}
+.kp{border:1.5px solid var(--ink);border-radius:999px;padding:4px 13px;color:var(--ink);font-weight:500}
+.kp.p{background:var(--mk)}.kp.s{background:var(--acc)}.kp.o{background:var(--gn)}
+/* steps */
+.step{margin-top:clamp(64px,9vh,104px);scroll-margin-top:90px;transition:opacity .3s}
+.sh{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.sh h2{font-weight:600;letter-spacing:-.015em}
+.n{flex:none;min-width:1.5em;font:600 clamp(80px,9.5vw,118px)/.8 var(--hand);color:var(--ghost);letter-spacing:-.02em;user-select:none}
+.phase{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--pd);margin:4px 0 7px}
+.lead{color:var(--sl);font-size:18px;max-width:38em;margin:0 0 26px}
+.evs{display:grid;gap:16px;margin:0 0 26px;grid-template-columns:var(--cols,1fr);align-items:start}
+figure{margin:0}
+.evs img,.a img{border-radius:16px;border:1px solid var(--ln);background:#fff;width:100%;height:auto}
+figcaption{font:600 21px/1.15 var(--hand);color:var(--sl);margin-top:7px}
+/* the ledger */
+.led{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:6px 22px}
+.r{display:grid;grid-template-columns:124px minmax(0,1fr);gap:4px 22px;padding:13px 0;border-top:1px dashed var(--ln);align-items:start}
+.r:first-child{border-top:0}
+.r>b{font:600 25px/1.1 var(--hand);color:var(--sl);padding-top:2px}
+.r p{margin:0}
+.r.dec{padding:12px 0 14px}.r.dec>b{color:var(--ink)}
+.r.dec>div{background:var(--acc);border:2px solid var(--ink);border-radius:14px;padding:13px 17px;box-shadow:4px 4px 0 var(--ink);margin-right:5px;font-weight:600;font-size:18px;line-height:1.4}
+.r.pr>b{color:var(--pd)}.r.why>b{color:var(--cb)}.r.out>b{color:var(--gd)}
+.pt{border-left:4px solid var(--pk);padding-left:14px}
+.r.out p{position:relative;padding-left:26px}
+.r.out p::before{content:"";position:absolute;left:3px;top:.45em;width:12px;height:7px;border-left:3px solid var(--gd);border-bottom:3px solid var(--gd);transform:rotate(-45deg)}
+.fl{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.fl li{background:var(--mk);border-radius:999px;padding:5px 13px;font-size:14.5px;line-height:1.35}
+.q{font:600 25px/1.2 var(--hand);color:var(--ink);margin:0 0 10px;padding-left:14px;border-left:4px solid var(--pk)}
+/* numbers at a glance */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.stat{background:var(--acc2);border-radius:18px;padding:18px 20px 20px}
+.stat b{display:block;font:600 clamp(30px,3.6vw,46px)/1 Figtree,system-ui,sans-serif;color:var(--stat);letter-spacing:-.02em}
+.stat span{display:block;margin-top:9px;font-size:15px;line-height:1.35;color:var(--stat);font-weight:500}
+/* the story */
+.story{margin:2px 0 0}
+.story p{margin:0 0 18px;font-size:18px;line-height:1.7;max-width:40em}
+.story .turn{max-width:none;background:var(--acc);border:2px solid var(--ink);border-radius:14px;padding:13px 18px;box-shadow:4px 4px 0 var(--ink);margin:6px 0 22px;text-wrap:balance;font-weight:600;font-size:19px;line-height:1.45}
+.story .turn:first-child{margin-top:0}
+.story .fl{margin:0 0 20px}
+.story .q{margin:0 0 16px;font-size:27px}
+.hook{margin:24px 0 0;font:600 27px/1.2 var(--hand);color:var(--sl)}
+.hook::after{content:" \2193";color:var(--pd)}
+.dc .story{margin-top:2px}
+/* my part */
+.mine{display:flex;gap:14px;align-items:flex-start;margin:16px 0 0;padding:13px 18px;border-radius:16px;background:var(--mk);border:1.5px solid var(--ink);font-size:16px;line-height:1.5;transition:box-shadow .3s,transform .3s}
+.mine p{margin:0}
+.mine span{flex:none;font:600 24px/1 var(--hand);transform:rotate(-3deg);background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:10px}
+.mine.team{background:none;border:1.5px dashed #c9c2b7;color:var(--sl)}
+.mine.team span{background:none;color:var(--sl);padding:6px 0;transform:none}
+body.showmine .step:not(.has-mine) .evs,body.showmine .step:not(.has-mine) .led,body.showmine .step:not(.has-mine) .story,body.showmine .step:not(.has-mine) .dc{opacity:.32}
+body.showmine .mine:not(.team){box-shadow:0 0 0 5px var(--acc)}
+.evs,.led,.dc,.story{transition:opacity .3s}
+/* decision rows with before / after */
+.dc{margin-top:34px}
+.dc h3{font:600 30px/1 var(--hand);margin:0 0 14px}
+.dc h3 i{font:normal 600 12px Figtree;letter-spacing:.14em;text-transform:uppercase;color:var(--sl);margin-right:10px;vertical-align:3px}
+.ba{display:grid;grid-template-columns:minmax(150px,.62fr) 54px minmax(0,1.7fr);gap:6px;align-items:center;margin:0 0 16px}
+.dc.solo{display:grid;grid-template-columns:minmax(170px,230px) minmax(0,1fr);gap:0 24px;align-items:start}
+.dc.solo h3{grid-column:1/-1}
+.dc.solo .ba{margin:0}
+.ba.solo{grid-template-columns:1fr}
+.tag{display:inline-block;font:600 20px/1 var(--hand);padding:4px 11px;border-radius:10px;margin-bottom:8px}
+.b .tag{background:#ECE6DA;color:var(--sl)}.a .tag{background:var(--gn);color:var(--gd)}
+.b img{transform:rotate(-2deg);border:6px solid #fff;border-radius:6px;box-shadow:0 10px 22px -12px rgba(14,24,50,.55);aspect-ratio:1/1.05;object-fit:cover;width:100%}
+.qc{transform:rotate(-1.5deg);background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:14px 16px;box-shadow:4px 4px 0 var(--pk)}
+.qc .q{font-size:22px;margin:0;border:0;padding:0}
+.qc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px;line-height:1.35}
+.qc li{display:flex;gap:8px}.qc li::before{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--or)}
+.ar svg{width:100%;height:auto;stroke:var(--pk);fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.a img{aspect-ratio:16/10;object-fit:cover}
+/* outcome */
+.outc{margin-top:clamp(90px,14vh,150px)}
+.outc h2{margin:0 0 26px}
+.mets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.met{border-radius:20px;padding:22px;background:var(--acc);border:1.5px solid var(--ink)}.met:nth-child(2){background:var(--acc2)}.met:nth-child(3){background:#F9D77E}
+.met b{display:block;font-size:clamp(38px,5vw,58px);font-weight:600;line-height:1;letter-spacing:-.02em}.met span{display:block;margin-top:8px;font-size:15px}
+.mnote{font:600 21px/1.2 var(--hand);color:var(--sl);margin:10px 0 0}
+.refs{font-size:14px;color:var(--sl);margin-top:36px}.refs a{display:block;margin-top:4px;overflow-wrap:anywhere}
+.next{display:flex;gap:14px;flex-wrap:wrap;margin-top:60px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+.btn.g{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.glance{grid-template-columns:1fr}.gc.pk::after,.gc.ac::after{display:none}}
+@media(max-width:600px){.nav a{padding:8px 11px;font-size:13px;white-space:nowrap}}
+@media(max-width:900px){
+ .shell{grid-template-columns:1fr;padding-top:90px}.side{display:none}
+ .strip{grid-template-columns:1fr 1fr}.mets{grid-template-columns:1fr}
+ .evs{grid-template-columns:1fr!important}
+ .r{grid-template-columns:1fr;gap:2px}.r>b{font-size:23px}.led{padding:4px 16px}
+ .ba{grid-template-columns:1fr;gap:4px}.dc.solo{grid-template-columns:1fr;gap:4px}.ba.solo{grid-template-columns:minmax(150px,260px);margin-bottom:16px}.ar{width:54px;transform:rotate(90deg);margin:6px 0 6px 40px}
+ .b{max-width:260px}
+ .n{font-size:64px;min-width:1.25em}.sh{gap:8px}
+ .story p{font-size:17px}.story .turn{font-size:18px}.hook{font-size:25px}
+ .mine{flex-direction:column;gap:8px}
+ .mc .hl{margin:6px 0 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* --- NHS: orange accent, ink text on it --- */
+:root{--pt:#F7E3A0}
+.gc.pk::after,.gc.ac::after{display:none}  /* no arrow badges between the three cards */
+/* highlighted parts in the project orange: heading marker + the Highlight my part dot */
+mark{background:linear-gradient(transparent 58%,rgba(240,199,75,.6) 58%)}
+.hl::before{background:var(--acc)}
+.mc a{background:var(--acc);font-weight:600}
+.mc a:hover{background:var(--acc2)}
+/* text runs the full width of the column */
+.story p,.lead{max-width:none}
+@media(min-width:700px){
+ .story p,.lead{text-align:justify;text-wrap:pretty}
+ .story .turn{text-wrap:wrap;text-align:left}
+}
+.nolead .sh{margin-bottom:28px}
+.evs figure.c{margin-inline:auto}
+/* four co-design photos in one box, each with its words */
+.pflow{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,2.4vw,28px);background:var(--pt);border-radius:22px;padding:22px clamp(14px,2.4vw,26px) 18px;margin:0 0 26px}
+.pf{position:relative;margin:0;text-align:center}
+.pf img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:0;box-shadow:0 10px 14px rgba(120,60,20,.22)}
+.pf figcaption{margin-top:12px;font:600 20px/1.15 var(--hand);color:var(--ink)}
+/* the four instruments */
+.pils{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:2px 0 0}
+.pils.four{grid-template-columns:repeat(4,1fr)}
+.pil{border:1.5px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.pil{background:var(--acc2)}
+.pil b{display:block;font:600 19px/1.25 Figtree,system-ui,sans-serif}
+.pil span{display:block;font-size:15.5px;line-height:1.55;margin-top:8px;text-align:left}
+/* outcome */
+.ofig{display:grid;grid-template-columns:1fr;gap:18px;margin:26px 0 26px;align-items:start}
+.ofig .col{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.ofig figure{margin:0}
+.ofig img{border-radius:16px;border:0;background:none;width:100%;height:auto}
+.ofig figure:nth-child(1) img{border-radius:16px 16px 0 0}
+.nobg img{border:0;border-radius:0;background:none}
+.ocards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.oc{border-radius:20px;padding:22px;background:var(--acc2);color:var(--ink);border:1.5px solid var(--ink)}
+.oc i{font:normal 500 13px ui-monospace,monospace;opacity:.8}.oc b{display:block;font-weight:600;font-size:22px;line-height:1.2;margin:6px 0 6px}.oc span{display:block;font-size:15px;line-height:1.5}
+@media(max-width:900px){
+ .pils,.pils.four,.ocards{grid-template-columns:1fr}
+ .pflow{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){.ofig .col{grid-template-columns:1fr}}
+
+.pil span:empty{display:none}
+.refs a{display:inline!important}
+.pil{display:flex;flex-direction:column;justify-content:center}
+.sec{margin:0 0 26px}
+/* Highlight my part: dim the media blocks of steps that are not hers */
+body.showmine .step:not(.has-mine)>:is(.split,.duo,.hs,.dual,.pils,.ofig,.themes,.res,.screen,.eco,.feats,.pflow){opacity:.32}
+
+.gl{margin:0 0 10px;font:600 12px/1 Figtree,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sl)}
+.utg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 26px}
+.ut{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;text-align:center;background:var(--acc2);border:1.5px solid var(--ink);border-radius:18px;padding:20px 14px 18px}
+.ut .ui{height:92px;width:100%;display:flex;align-items:center;justify-content:center}
+.ut .ui img{max-height:100%;max-width:84%;width:auto;height:auto;border:0;background:none;border-radius:0}
+.ut b{font:600 15.5px/1.3 Figtree,system-ui,sans-serif;max-width:17ch}
+.ut .evb{position:absolute;top:10px;right:10px;width:24px;height:24px}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 26px}
+.pc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:20px 14px 18px}
+.pc img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--acc);margin-bottom:8px;background:var(--acc2)}
+.pc b{font:600 18px/1.2 Figtree,system-ui,sans-serif}
+.pc span{font-size:14.5px;line-height:1.4;color:var(--sl)}
+@media(max-width:900px){.utg,.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.leg{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 28px;padding:0;font-size:14.5px}
+.leg li{display:flex;align-items:center;gap:9px}
+.leg i{width:18px;height:18px;border-radius:5px;border:2.5px solid;display:inline-block}
+.hs{margin:0 0 26px}.hs img{display:block;width:100%;height:auto;border-radius:12px}
+@media(max-width:700px){.hs{overflow-x:auto;-webkit-overflow-scrolling:touch}.hs img{min-width:900px}}
+.icg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 26px}
+.ic{display:flex;gap:14px;align-items:flex-start;background:var(--acc2);border:1.5px solid var(--ink);border-radius:18px;padding:18px 18px 20px}
+.ic img{flex:none;width:52px;height:52px}
+.ic b{display:block;font:600 18px/1.25 Figtree,system-ui,sans-serif}
+.ic span{display:block;font-size:15px;line-height:1.5;margin-top:5px}
+@media(max-width:900px){.icg{grid-template-columns:1fr}}
+.wf{background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:12px}
+.wf img{display:block;width:100%;height:auto;border:0;border-radius:0;background:none}
+.bpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 26px;align-items:start}
+.bpc h4{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:600 12px/1 Figtree,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.bpc h4 i{flex:none;width:18px;height:18px;border-radius:6px;border:3px solid var(--c);background:#fff}
+.bpc .bx{background:#fff;border:3px solid var(--c);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.45;margin:0 0 10px}
+@media(max-width:900px){.bpg{grid-template-columns:1fr}}
+@media(max-width:700px){.wf{overflow-x:auto;-webkit-overflow-scrolling:touch}.wf img{min-width:640px}}
+.oc i{font:700 44px/1 Figtree,system-ui,sans-serif;opacity:1;display:block;margin-bottom:6px}
+.refs{font-size:13px;line-height:1.7;color:var(--sl);margin:26px 0 0;word-break:break-word}
+.refs a{color:var(--sl)}
+
+@media(min-width:700px){main .sub{text-align:justify;text-justify:inter-word}}
+</style>
 </head>
-<body class="case">
-<div class="cursor" id="cursor" aria-hidden="true"></div>
+<body>
+<div class="pbar" aria-hidden="true"></div>
+<nav class="nav"><a href="index.html">Nishita Gupta</a><a class="on" href="index.html">Work</a><a href="about.html">About</a><a href="cv.html">CV</a></nav>
 
-<header class="nav">
-  <a class="nav-name" href="index.html">Nishita Gupta</a>
-  <nav>
-    <a href="index.html#projects-list">Projects</a>
-    <a href="index.html#contact">Contact</a>
-    <a href="cv.html">CV</a>
-  </nav>
-</header>
+<div class="shell">
+<aside class="side" aria-label="The story">
+<h3>The story</h3>
+<ol><li><a href="#s1"><i>01</i>Current journey</a></li><li><a href="#s2"><i>02</i>Field visit</a></li><li><a href="#s3"><i>03</i>Profiles and journey</a></li><li><a href="#s4"><i>04</i>Co-design</a></li><li><a href="#s5"><i>05</i>Service blueprint</a></li><li><a href="#s6"><i>06</i>Insights to action</a></li><li><a href="#s7"><i>07</i>Future-ready</a></li><li><a href="#outcome"><i>&#10003;</i>Outcome</a></li></ol>
+<button class="hl" type="button" aria-pressed="false">Highlight my part</button>
+</aside>
 
-<main class="case-body">
-  <a class="back" href="index.html#projects-list">Back to the work</a>
+<main id="top">
+<p class="bc">Service design and rebranding</p>
+<h1>Redesigning the Future of CNG Gas Stations</h1>
+<p class="sub">This project explored the existing brand philosophy and perception of Indraprastha Gas Limited and its gas station experience, to propose a redesign of the brand and service experience across over 150 stations.</p>
+<div class="strip"><div><div class="k">Role</div><div class="v">Service design<br>Rebranding</div></div><div><div class="k">Stakeholder / client</div><div class="v">Indraprastha Gas<br>Limited</div></div><div><div class="k">Project skill</div><div class="v">SketchUp software</div></div><div><div class="k">Team</div><div class="v">Group</div></div></div>
+<div class="herow rv"><img src="gas-station/hero.webp" alt="A render of the redesigned CNG station with a green and gold canopy, an IGL sun totem and a waiting area" width="1346" height="714"></div>
 
-  <!-- The sheet carries the project's own title, so ours is for screen
-       readers and search results only. -->
-  <h1 class="sr-only">Redesigning the future of CNG gas stations</h1>
-  <p class="case-meta">Service design | Rebranding · 2024</p>
+<section class="glance rv" aria-label="The short version">
+<div class="gc pk"><b>Where it started</b><p>We mapped how customers move through a gas station and where they meet the brand, to find the interaction points that shape the experience.</p></div><div class="gc ac"><b>What we built</b><p>A redesigned brand and service experience: signage and navigation, comfort facilities, office space, a structured user journey, EV infrastructure and a digital service revamp.</p></div><div class="gc gn"><b>Where it landed</b><p>Value delivered through a better customer experience, operational efficiency and a strong brand presence, with 150 stations aligned to a more consistent experience network.</p></div>
+</section>
+<div class="stats rv"><div class="stat"><b>150</b><span>stations aligned to a more consistent experience network</span></div><div class="stat"><b>3</b><span>ways we learned: workshop, co-design and field visit</span></div><div class="stat"><b>6</b><span>areas of action from the insights</span></div><div class="stat"><b>2</b><span>tools for spatial visualisation: SketchUp and Enscape</span></div></div>
+<div class="mc"><b>My part, highlighted in the story</b><a href="#s1">Customer journey</a><a href="#s2">Field visit user study</a><a href="#s3">User journey map</a><a href="#s5">Service blueprint</a></div>
 
-  <img class="case-sheet" src="cases/gas-station.webp" alt="Case study: rebranding the Indraprastha Gas station experience"
-       width="1160" height="4696" decoding="async">
+<article class="step rv has-mine" id="s1" data-step>
+<div class="sh"><div class="n" aria-hidden="true">01</div><div><p class="phase">Research</p><h2>We began by mapping <mark>how customers move through a station</mark>.</h2></div></div>
+<p class="lead">Mapping the customer journey at the gas station, to identify the interaction points and the service experience.</p>
+<div class="evs rv" style="--cols:1fr;margin-bottom:12px"><figure class="" style="margin:0"><img src="gas-station/site-plan.webp" alt="A site plan of a CNG station with the routes of private and commercial cars, commercial vehicles and passengers drawn as dotted lines, and icons for each interaction point" width="1052" height="976" loading="lazy"></figure></div><ul class="leg"><li><i style="border-color:#7DC857"></i>Private and commercial cars</li><li><i style="border-color:#3BA9E8"></i>Commercial vehicles</li><li><i style="border-color:#F0903A"></i>Passenger (private and commercial)</li><li><i style="border-color:#F2D457"></i>Existing facilities</li></ul>
 
-  <nav class="case-next">
-    <a class="btn" href="aviation.html">Next: Aviation</a>
-    <a class="btn btn-ghost" href="index.html#contact">Get in touch</a>
-  </nav>
+</article>
+<article class="step rv has-mine" id="s2" data-step>
+<div class="sh"><div class="n" aria-hidden="true">02</div><div><p class="phase">Field visit</p><h2>We went to the stations to <mark>see the experience first-hand</mark>.</h2></div></div>
+<p class="lead">Decoding the existing customer experience and journey at the gas station through a site recce, looking at user behaviour, interactions and touchpoints, and the current state of the stations.</p>
+<div class="evs rv" style="--cols:1fr"><figure class="" style="margin:0"><img src="gas-station/fieldvisit.webp" alt="Five photos from the field visit to CNG stations, with green labels: Long waiting times, Inefficient layouts, Unclear signage and Poor brand visibility" width="1412" height="640" loading="lazy"></figure></div>
+
+</article>
+<article class="step rv has-mine" id="s3" data-step>
+<div class="sh"><div class="n" aria-hidden="true">03</div><div><p class="phase">Synthesis</p><h2>We created <mark>user profiles and a user journey</mark> from what we saw.</h2></div></div>
+
+<div class="rv"><div class="story"><p>We identified and categorised different user types that interact with the station to create their journeys.</p></div><p class="gl">User types</p><div class="utg"><div class="ut"><div class="ui"><img src="gas-station/u-private-car.webp" alt="" loading="lazy"></div><b>Private car owner</b></div><div class="ut"><div class="ui"><img src="gas-station/u-commercial.webp" alt="" loading="lazy"></div><b>Commercial vehicle owner (auto / truck / car)</b></div><div class="ut"><svg class="evb" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2FA84F"/><path d="M13.2 3.8 6.8 13h4.4l-.8 7.2L17.2 11h-4.4z" fill="#fff"/></svg><div class="ui"><img src="gas-station/u-private-ev.webp" alt="" loading="lazy"></div><b>Private EV car owner</b></div><div class="ut"><div class="ui"><img src="gas-station/u-passenger.webp" alt="" loading="lazy"></div><b>Private vehicle passenger</b></div><div class="ut"><svg class="evb" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2FA84F"/><path d="M13.2 3.8 6.8 13h4.4l-.8 7.2L17.2 11h-4.4z" fill="#fff"/></svg><div class="ui"><img src="gas-station/u-commercial-ev.webp" alt="" loading="lazy"></div><b>Commercial EV vehicle owner</b></div><div class="ut"><div class="ui"><img src="gas-station/u-station-staff.webp" alt="" loading="lazy"></div><b>Fueling station manager, security and other staff</b></div><div class="ut"><div class="ui"><img src="gas-station/u-employee.webp" alt="" loading="lazy"></div><b>Fueling station employee</b></div><div class="ut"><div class="ui"><img src="gas-station/u-commercial-passenger.webp" alt="" loading="lazy"></div><b>Commercial vehicle passenger</b></div></div></div><div class="rv"><div class="story"><p>Ideal user journey map used for brainstorming areas of intervention and needs of user.</p></div></div><div class="hs rv"><figure class="" style="margin:0"><img src="gas-station/journey.webp" alt="A user journey map: eleven sketched steps of a driver visiting a gas station, with yellow, pink and blue notes beneath each step for needs and touchpoints" width="1800" height="767" loading="lazy"></figure></div>
+
+</article>
+<article class="step rv" id="s4" data-step>
+<div class="sh"><div class="n" aria-hidden="true">04</div><div><p class="phase">Co-design</p><h2>Then we <mark>validated the journey in a co-design workshop</mark> with stakeholders.</h2></div></div>
+<p class="lead">A workshop with stakeholders, DSMs and IGL members, to validate the user journey and shape the ideal user experience.</p>
+<div class="evs rv" style="--cols:1fr"><figure class="" style="margin:0"><img src="gas-station/codesign.webp" alt="Six photos from the co-design workshop: stakeholders working on journey maps with sticky notes around meeting tables" width="1232" height="490" loading="lazy"></figure></div>
+<div class="story"><p>We created user journey scenarios, exploring user needs and interactions at the gas station, and then brainstormed with stakeholders, DSMs and IGL members on creating the ideal user experience.</p><p>We worked through brand personality, the employee perspective, the business’s future vision and perception mapping, validating the user journey and incorporating employee needs, business expectations and aspirations.</p></div>
+</article>
+<article class="step rv has-mine" id="s5" data-step>
+<div class="sh"><div class="n" aria-hidden="true">05</div><div><p class="phase">Systems</p><h2>Then we built a service blueprint to find <mark>where to intervene</mark>.</h2></div></div>
+<p class="lead">From the user journeys, we created a service blueprint to identify physical evidence, front and back stage interactions, and support processes against customer action.</p>
+<div class="hs rv"><figure class="" style="margin:0"><img src="gas-station/blueprint-table.webp" alt="A service blueprint table with rows for physical evidence, customer actions, front stage interactions, back stage interaction and support processes, across ten steps of a visit to a gas station" width="1326" height="578" loading="lazy"></figure></div><div class="story"><p>From the identified touchpoints, we separated the physical, digital and human interaction points, so we could work on each of them.</p></div><div class="bpg rv"><div class="bpc" style="--c:#2FA84F"><h4><i></i>Digital interventions</h4><div class="bx">Locating the nearest gas station through IGL app</div><div class="bx">Indicating waiting period for fueling through IGL app</div></div><div class="bpc" style="--c:#EDB62C"><h4><i></i>Physical interventions</h4><div class="bx">Signage design for information / facilities display and direction indication that is universally understandable</div><div class="bx">Quick waiting / seating area for truck drivers while they observe the vehicle being fueled. Restrooms and drinking water</div><div class="bx">System integration for receipt</div></div><div class="bpc" style="--c:#8C8C8C"><h4><i></i>Human interventions</h4><div class="bx">DSM training for promoting IGL’s few offers, membership and card</div></div></div>
+
+</article>
+<article class="step rv" id="s6" data-step>
+<div class="sh"><div class="n" aria-hidden="true">06</div><div><p class="phase">Design</p><h2>We turned <mark>insight into action</mark>.</h2></div></div>
+<p class="lead">Identified the areas of intervention and planned the redesign and rebranding.</p>
+<div class="icg rv"><div class="ic"><img src="gas-station/i-signage.webp" alt="" width="70" height="70" loading="lazy"><div><b>Signage and navigation system design</b><span>Reduce confusion and improve confidence in movement.</span></div></div><div class="ic"><img src="gas-station/i-facilities.webp" alt="" width="70" height="70" loading="lazy"><div><b>Facilities and comfort infrastructure upgrade</b><span>Increase customer satisfaction.</span></div></div><div class="ic"><img src="gas-station/i-office.webp" alt="" width="70" height="70" loading="lazy"><div><b>Office and employee space redesign</b><span>Boost work efficiency and morale.</span></div></div><div class="ic"><img src="gas-station/i-journey.webp" alt="" width="70" height="70" loading="lazy"><div><b>Structured user journey design</b><span>Improve the user journey and operational flow.</span></div></div><div class="ic"><img src="gas-station/i-ev.webp" alt="" width="70" height="70" loading="lazy"><div><b>EV infrastructure and information system</b><span>Integrate EV infrastructure as part of future-ready services.</span></div></div><div class="ic"><img src="gas-station/i-digital.webp" alt="" width="70" height="70" loading="lazy"><div><b>Digital and service revamp</b><span>Standardised digital service systems to improve trust and experience.</span></div></div></div><div class="story"><p>Rapidly adopted SketchUp and Enscape to support spatial visualisation and compliance with construction requirements.</p></div><div class="rv" style="margin:4px 0 14px"><figure class="wf" style="margin:0"><img src="gas-station/sketches.webp" alt="Design exploration sketches: a yellow gateway, light trails over a city, an eyelet-shaped canopy, a sun symbol, exercise bikes under trees, and a green and red triangular canopy" width="1410" height="800" loading="lazy"></figure></div>
+
+</article>
+<article class="step rv" id="s7" data-step>
+<div class="sh"><div class="n" aria-hidden="true">07</div><div><p class="phase">The redesign</p><h2>The result is a <mark>future-ready service experience</mark>.</h2></div></div>
+<p class="lead">A safer, smarter and future-ready experience for customers and employees across every touchpoint.</p>
+<div class="evs rv" style="--cols:1fr;margin-bottom:16px"><figure class="" style="margin:0"><img src="gas-station/night.webp" alt="The redesigned station at night, with a lit green and red canopy, a totem with the IGL sun symbol and the Shantipath waiting area" width="1700" height="965" loading="lazy"></figure></div><div class="icg rv"><div class="ic"><img src="gas-station/i-brand.webp" alt="" width="70" height="70" loading="lazy"><div><b>Branding</b><span>Consistent and strategic brand presence, increasing recall value.</span></div></div><div class="ic"><img src="gas-station/i-station.webp" alt="" width="70" height="70" loading="lazy"><div><b>Station design</b><span>Improved station visibility by totem redesign, and a comfortable, inclusive waiting area.</span></div></div><div class="ic"><img src="gas-station/i-info.webp" alt="" width="70" height="70" loading="lazy"><div><b>Information and sign boards</b><span>Live waiting time displayed on a digital board, with key services and updates on a static display.</span></div></div><div class="ic"><img src="gas-station/i-office2.webp" alt="" width="70" height="70" loading="lazy"><div><b>Office redesign</b><span>Improved office space with lockers and better facilities for employees.</span></div></div><div class="ic"><img src="gas-station/i-safety.webp" alt="" width="70" height="70" loading="lazy"><div><b>Safety</b><span>Added protective barriers and lane identification to improve safety and visibility.</span></div></div></div>
+
+</article>
+
+<section class="outc rv" id="outcome" data-step>
+<p class="lab">Outcome</p>
+<h2>Value delivered through <mark>customer experience, efficiency and brand</mark>.</h2>
+<p class="lead" style="margin-top:14px">Value delivered through enhanced customer experience, operational efficiency and a strong brand presence.</p>
+
+<div class="ocards"><div class="oc"><i>25%</i><b>YoY profit after tax growth</b><span>during FY25-26</span></div><div class="oc"><i>31%</i><b>EBITDA growth</b><span>supporting business expansion</span></div><div class="oc"><i>150</i><b>stations aligned</b><span>to a more consistent experience network</span></div></div>
+<p class="refs">Social media: <a href="https://www.linkedin.com/posts/igl-cngstation-shantipath-ugcPost-7434458803548504064-OX-W/">LinkedIn</a> · <a href="https://www.instagram.com/p/DVm8HOrgYfU/?img_index=2">Instagram</a><br>References: <a href="https://univest.in/blogs/indraprastha-gas-q4-fy26">Univest, Indraprastha Gas Q4 FY26</a> · <a href="https://www.thehindu.com/business/Industry/indraprastha-gas-q3-profit-accelerates-25-as-sales-realisation-from-sales-pump-up/article70625079.ece">The Hindu, Indraprastha Gas Q3 profit</a></p>
+<nav class="next"><a class="btn" href="aviation.html">Next: Air India safety centre</a><a class="btn g" href="mailto:nishita02102@gmail.com">Get in touch</a></nav>
+</section>
 </main>
-<script type="module" src="cursor.js"></script>
+</div>
+
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(e=>io.observe(e));
+const steps=$$('[data-step]'),links=$$('.side a'),ol=$('.side ol'),bar=$('.pbar');
+let tick=false;
+function spy(){
+ tick=false;const y=innerHeight*.4;let cur=-1;
+ steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)cur=i});
+ links.forEach((a,i)=>{a.classList.toggle('on',i===cur);a.classList.toggle('done',i<cur)});
+ if(ol)ol.style.setProperty('--prog',cur<0?0:cur/Math.max(1,links.length-1));
+ const d=document.documentElement,m=d.scrollHeight-innerHeight;
+ bar.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')';
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true});
+addEventListener('resize',spy);spy();
+$$('.hl').forEach(h=>h.addEventListener('click',()=>{const on=document.body.classList.toggle('showmine');$$('.hl').forEach(x=>x.setAttribute('aria-pressed',on))}));
+
+/* intro paragraph takes the same width as the title's longest line, so the right edges line up */
+(function(){var h=document.querySelector('main h1'),s=document.querySelector('main .sub');if(!h||!s)return;
+function fit(){s.style.maxWidth='';if(innerWidth<700)return;
+var r=document.createRange();r.selectNodeContents(h);var rs=r.getClientRects(),a=1e9,b=0;
+for(var i=0;i<rs.length;i++){a=Math.min(a,rs[i].left);b=Math.max(b,rs[i].right)}
+if(b>a)s.style.maxWidth=Math.round(b-a)+'px'}
+fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
+</script>
+<script src="surfer-runner.js" defer></script>
 </body>
 </html>
