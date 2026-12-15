@@ -15,34 +15,20 @@ const STILL_FRAME = 2;
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const ease = (t) => t * t * (3 - 2 * t);
 
-/* Scroll does not run the film at a constant rate. The take has its own
-   rhythm (measured): she waves until 20, both cliffs are gone by 55, the
-   water is open until 88, the far cliff is solid by 112 and the near one
-   back by 136, and she stands on top from 160. Each act is held over the
-   stretch of film that leaves it room, and the rest plays through briskly. */
+/* The film runs straight through: she waves for a beat, then dives, rides
+   and climbs at one steady pace, and stands on top for a moment before the
+   projects page arrives. */
 const CUES = [
   [0.000,   1],   // waving from the left cliff
   [0.020,   1],   // held, so she can be said hello to
-  [0.075,  20],
-  [0.215,  55],   // dived, landed, both cliffs gone
-  [0.560,  80],   // the open-water ride, six projects long
-  [0.635,  96],   // the far cliff closing in
-  [0.800, 111],   // ...held while the years arrive, before the near cliff returns
-  [0.890, 160],   // the climb
+  [0.930, 192],   // the dive, the ride and the climb in one run
   [1.000, 192],   // standing on top, both cliffs in shot
 ];
 
 /** Where each act sits along the scroll. */
 const ACTS = {
-  hero:     [0.000, 0.075],
-  projects: [0.225, 0.555],
-  skills:   [0.640, 0.800],
-  services: [0.895, 1.000],
+  hero: [0.000, 0.05],
 };
-
-/* Where "Projects" lands: just inside the projects act, so she is riding the
-   waves and the first project is the one on screen. */
-const PROJECTS_LANDING = ACTS.projects[0] + 0.01;
 
 /** Scroll position -> frame, through the cue points above. */
 function frameAt(p) {
@@ -160,9 +146,6 @@ function startStory() {
   });
 
   const acts = [...document.querySelectorAll(".act")];
-  const cards = [...document.querySelectorAll(".card")];
-  const steps = [...document.querySelectorAll(".timeline li")];
-  const offers = [...document.querySelectorAll(".services li")];
   const figure = document.getElementById("heroFigure");
   const poke = document.getElementById("heroPoke");
 
@@ -213,24 +196,8 @@ function startStory() {
   placeFigure();
   addEventListener("resize", placeFigure);
 
-  /* Park the "Projects" anchor at that point of the scroll. A link from
-     another page arrives before it is parked, so land it again once it is. */
-  const landing = document.getElementById("projects-list");
-  function parkLanding() {
-    if (!landing || REDUCED) return;
-    landing.style.top = `${(story.offsetHeight - innerHeight) * PROJECTS_LANDING}px`;
-  }
-  parkLanding();
-  addEventListener("resize", parkLanding);
-  if (landing && location.hash === "#projects-list") {
-    landing.scrollIntoView({ behavior: "instant" });
-  }
-
   if (REDUCED) {
     acts.forEach((a) => a.classList.add("on"));
-    cards.forEach((c) => c.classList.add("on"));
-    steps.forEach((s) => s.classList.add("in"));
-    offers.forEach((o) => o.classList.add("in"));
     return () => {};
   }
 
@@ -250,14 +217,6 @@ function startStory() {
     }
   }
 
-  /** Reveal a list one item at a time across its act. */
-  function cascade(items, t, from, span) {
-    items.forEach((el, i) => {
-      const at = from + (i / items.length) * span;
-      el.classList.toggle("in", t >= at);
-    });
-  }
-
   return function onScroll() {
     const p = progressThrough(story);
     showFrame(frameAt(p));
@@ -270,16 +229,6 @@ function startStory() {
       const [a, b] = ACTS[act.dataset.act];
       act.classList.toggle("on", p >= a && p <= b);
     }
-
-    // One project on screen at a time, handed over as she rides along.
-    const tp = within(p, ACTS.projects);
-    const slot = Math.min(cards.length - 1, Math.floor(tp * cards.length));
-    cards.forEach((c, i) => c.classList.toggle("on", i === slot && tp > 0 && tp < 1));
-
-    // The rock is already there; the years arrive one after another.
-    cascade(steps, within(p, ACTS.skills), 0.12, 0.7);
-    cascade(offers, within(p, ACTS.services), 0.05, 0.62);
-
   };
 }
 

@@ -1,0 +1,147 @@
+/* Projects: the water you can ripple, the nine tiles, and the surfer cursor.
+   Everything is scoped to #work, #skills and #surf, so none of it can touch
+   the rest of the page. */
+
+/* ---------- the projects page -------------------------------------- */
+#work {
+  --w-bg: #FEF8F2;
+  --w-ink: #0E1832;
+  --w-sl: #495365;
+  --w-ln: #E4DCD0;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #EDE6D3;
+  color: var(--w-ink);
+  font: 400 16px/1.5 Figtree, system-ui, sans-serif;
+}
+
+/* The water stays put behind the tiles while the page scrolls over it:
+   a plain picture underneath (also the fallback), and the same picture drawn
+   by WebGL on top, so it can ripple. */
+#work .w-sky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  margin-bottom: -100vh;
+  margin-bottom: -100lvh;
+  z-index: 0;
+  pointer-events: none;
+}
+#work .w-bg { position: absolute; inset: 0; background: #EDE6D3 url(landing/water.webp) no-repeat; }
+#work #water { position: absolute; inset: 0; width: 100%; height: 100%; display: block; visibility: hidden; }
+#work #water.on { visibility: visible; }
+
+#work .w-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(96px, 12vh, 124px) max(24px, env(safe-area-inset-right, 0px)) 64px max(24px, env(safe-area-inset-left, 0px));
+}
+
+/* The title sits straight on the waves. */
+#work .w-title {
+  margin: 0 0 clamp(18px, 5vh, 56px);
+  max-width: 11em;
+  font: 400 clamp(38px, 5.2vw, 76px)/1.03 Figtree, system-ui, sans-serif;
+  letter-spacing: -.02em;
+  text-wrap: wrap;
+  color: var(--w-ink);
+}
+#work mark { background: linear-gradient(transparent 58%, #F4AA78 58%); color: inherit; }
+
+#work .w-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+#work .w-grid > li { min-width: 0; }
+
+#work .w-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  min-height: 158px;
+  padding: 20px 20px 16px;
+  text-decoration: none;
+  color: var(--w-ink);
+  background: rgba(254, 248, 242, .84);
+  backdrop-filter: blur(10px) saturate(1.1);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  border: 1.5px solid var(--w-ink);
+  border-radius: 20px;
+  transition: transform .28s cubic-bezier(.2, .8, .2, 1), box-shadow .28s, background .28s;
+}
+#work .w-tile::before { content: ""; position: absolute; left: 20px; top: -1.5px; width: 46px; height: 7px; border-radius: 0 0 7px 7px; background: var(--c); }
+#work .w-tile:focus-visible { outline: 3px solid var(--w-ink); outline-offset: 3px; }
+#work .w-eb { display: flex; align-items: center; gap: 8px; font: 600 24px/1 var(--hand); padding-right: 30px; }
+#work .w-eb i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); border: 1.5px solid var(--w-ink); flex: none; }
+#work .w-tile h3 { margin: 0; font: 600 clamp(17px, 1.5vw, 21px)/1.25 Figtree, system-ui, sans-serif; letter-spacing: -.01em; text-wrap: balance; }
+#work .w-areas { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 0; padding: 0; list-style: none; }
+#work .w-areas li {
+  font: 500 12.5px/1 Figtree, system-ui, sans-serif;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #fff;
+  background: color-mix(in srgb, var(--c) 40%, transparent);
+  border: 1px solid var(--w-ink);
+}
+#work .w-go { position: absolute; right: 18px; top: 16px; font-size: 20px; line-height: 1; transition: transform .28s; }
+#work a.w-tile:hover { transform: translateY(-4px); background: rgba(254, 248, 242, .95); box-shadow: 0 16px 30px -14px rgba(14, 24, 50, .5); }
+#work a.w-tile:hover .w-go { transform: translate(3px, -3px); }
+#work .w-soon .w-tag { position: absolute; right: 16px; top: 16px; font: 500 11px/1 Figtree, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--w-sl); }
+#work .w-soon h3 { padding-top: 2px; }
+
+@media (max-width: 899px) {
+  #work .w-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #work .w-grid > li:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 559px) {
+  #work .w-inner { padding-top: 92px; }
+  #work .w-grid { grid-template-columns: minmax(0, 1fr); }
+  #work .w-tile { min-height: 0; }
+  #work .w-title { font-size: clamp(36px, 11vw, 52px); margin-bottom: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { #work .w-tile, #work .w-go { transition: none; } }
+
+/* ---------- the surfer: the portfolio's surfer, used as the cursor while
+   the pointer is over the projects page ------------------------------- */
+#surf { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; opacity: 0; transition: opacity .2s; will-change: transform; }
+#surf.live { opacity: 1; }
+#surf svg { display: block; overflow: visible; transform-origin: var(--hx) var(--hy); transition: transform .22s cubic-bezier(.2, .8, .2, 1); }
+#surf.big svg { transform: scale(1.14); }
+/* the circle cursor steps aside while the surfer is out */
+html.in-work .cursor { opacity: 0 !important; }
+
+/* ---------- skills: a plain page for now, to be designed ------------- */
+#skills {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(90px, 16vh, 190px) var(--gutter) clamp(80px, 12vh, 160px);
+  background: var(--paper);
+}
+#skills .sk-inner { max-width: var(--wide); margin-inline: auto; }
+#skills .sk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(30px, 6vw, 90px);
+  align-items: start;
+  margin-top: clamp(22px, 4vh, 44px);
+}
+.sk-timeline { list-style: none; margin: 0; padding: 0; max-width: 560px; display: grid; gap: clamp(8px, 1.4vh, 16px); }
+.sk-timeline li { display: grid; grid-template-columns: 4.6em 1fr; gap: 1.1em; align-items: baseline; }
+.sk-timeline .yr { text-align: right; font-weight: 500; font-size: clamp(14px, 1.3vw, 19px); white-space: nowrap; }
+.sk-timeline .what b { display: block; font-weight: 500; font-size: clamp(13px, 1.25vw, 18px); }
+.sk-timeline .what i { font-style: normal; color: var(--ink-soft); font-size: 0.9em; }
+.sk-services { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(8px, 1.6vh, 20px); text-align: center; }
+.sk-services li { font: 400 clamp(19px, 2.6vw, 38px)/1.25 var(--display); }
+
+@media (max-width: 860px) {
+  #skills .sk-grid { grid-template-columns: minmax(0, 1fr); }
+  .sk-timeline { gap: 6px; }
+  .sk-timeline li { grid-template-columns: 5.4em 1fr; gap: 10px; }
+  .sk-services { text-align: left; margin-top: 12px; }
+}

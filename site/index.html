@@ -8,8 +8,9 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏄</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600&family=Figtree:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="work.css">
 </head>
 <body>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
@@ -26,11 +27,8 @@
 <main id="top">
 
   <!-- One take, start to finish: the cliff, the dive, the ride, the climb.
-       Scroll scrubs the film; every caption is laid over it. -->
+       Scroll scrubs the film. It runs all the way through, then the projects page arrives. -->
   <section id="story" aria-label="Introduction">
-    <!-- "Projects" lands here: main.js parks it at the point in the scroll
-         where she is riding the waves and the first project is up. -->
-    <div id="projects-list" class="anchor" aria-hidden="true"></div>
     <div class="stage">
       <canvas id="film" width="1200" height="675" role="img"
               aria-label="A surfer waves from a cliff marked What I am, across the water from a second cliff marked What I offer"></canvas>
@@ -55,69 +53,38 @@
           <span class="hint">scroll to explore</span>
         </div>
 
-        <div class="act act-projects" data-act="projects">
-          <h2 class="act-title"><span>Surfing the wave of</span><b>Design</b></h2>
-          <ol class="cards" id="cards">
-            <li class="card">
-              <div class="card-text">
-                <h3>Gas station</h3>
-                <p class="meta">Service design | Rebranding</p>
-                <p class="meta">2024</p>
-                <a class="btn" href="gas-station.html">View project</a>
-              </div>
-              <img src="assets/p-gas.webp" alt="Rebranded Indraprastha Gas filling station with a covered waiting area" loading="lazy" decoding="async" width="1200" height="675">
-            </li>
-            <li class="card">
-              <div class="card-text">
-                <h3>Aviation</h3>
-                <p class="meta">Experience design | Space design</p>
-                <p class="meta">2024</p>
-                <a class="btn" href="aviation.html">View project</a>
-              </div>
-              <img src="assets/p-aviation.webp" alt="An Air India aircraft above the clouds at sunset" loading="lazy" decoding="async" width="1200" height="675">
-            </li>
-            <li class="card">
-              <div class="card-text">
-                <h3>Healthcare</h3>
-                <p class="meta">Space design | System design</p>
-                <p class="meta">2025</p>
-                <a class="btn" href="healthcare.html">View project</a>
-              </div>
-              <img src="assets/p-healthcare.webp" alt="A hospital waiting room before and after redesign, with planting and daylight" loading="lazy" decoding="async" width="1200" height="675">
-            </li>
-            <li class="card">
-              <div class="card-text">
-                <h3>Agri-Tech</h3>
-                <p class="meta">Service design | UI UX design</p>
-                <p class="meta">2026</p>
-                <a class="btn" href="agri-tech.html">View project</a>
-              </div>
-              <img src="assets/p-agritech.webp" alt="Gardening starter kit with seed packets and a printed grow guide" loading="lazy" decoding="async" width="1200" height="918">
-            </li>
-            <li class="card">
-              <div class="card-text">
-                <h3>Retrofit</h3>
-                <p class="meta">Service design</p>
-                <p class="meta">2026</p>
-                <a class="btn" href="retrofit.html">View project</a>
-              </div>
-              <img src="assets/p-retrofit.webp" alt="A curved terrace of Victorian sandstone tenements" loading="lazy" decoding="async" width="1200" height="675">
-            </li>
-            <li class="card">
-              <div class="card-text">
-                <h3>Tourism</h3>
-                <p class="meta">System design | UI design</p>
-                <p class="meta">2023</p>
-                <a class="btn" href="tourism.html">View project</a>
-              </div>
-              <img src="assets/p-tourism.webp" alt="Visitors riding elephants up the ramp to Amber Fort" loading="lazy" decoding="async" width="1200" height="675">
-            </li>
-          </ol>
-        </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="act act-skills" data-act="skills">
-          <h2 class="act-title"><span>Hiking the mountain of</span><b>Skills</b></h2>
-          <ol class="timeline" id="timeline">
+  <!-- The projects page: the water art is the background, the surfer is the cursor, and the water ripples as it moves. -->
+  <section id="work" aria-label="Projects">
+    <div id="projects-list" class="anchor" aria-hidden="true"></div>
+    <div class="w-sky" aria-hidden="true"><div class="w-bg"></div><canvas id="water"></canvas></div>
+    <div class="w-inner">
+      <h2 class="w-title">Surfing the wave of <mark>Design</mark></h2>
+<ul class="w-grid" aria-label="Projects">
+<li><a class="w-tile" href="gas-station.html" style="--c:#F6C84F"><span class="w-eb"><i></i>IGL</span><h3>Redesigning the Future of CNG Gas Stations</h3><ul class="w-areas"><li>Service design</li><li>Rebranding</li></ul><span class="w-go" aria-hidden="true">→</span></a></li>
+<li><a class="w-tile" href="healthcare.html" style="--c:#F0904F"><span class="w-eb"><i></i>NHS</span><h3>Re-imagining care using the natural environment</h3><ul class="w-areas"><li>Service design</li><li>Space design</li></ul><span class="w-go" aria-hidden="true">→</span></a></li>
+<li><a class="w-tile" href="agri-tech.html" style="--c:#B0D8D5"><span class="w-eb"><i></i>Agritech</span><h3>Application of earth observation data for food system</h3><ul class="w-areas"><li>UI UX design</li><li>Service design</li></ul><span class="w-go" aria-hidden="true">→</span></a></li>
+
+<li><a class="w-tile" href="expense-management.html" style="--c:#EC69AC"><span class="w-eb"><i></i>Business expense</span><h3>Business expense management system</h3><ul class="w-areas"><li>UI UX design</li></ul><span class="w-go" aria-hidden="true">→</span></a></li>
+<li><a class="w-tile" href="tourism.html" style="--c:#461F33"><span class="w-eb"><i></i>Tourism</span><h3>Tackling challenges of tourism</h3><ul class="w-areas"><li>UI UX design</li><li>System design</li></ul><span class="w-go" aria-hidden="true">→</span></a></li>
+<li><div class="w-tile w-soon" style="--c:#9C8CF0"><h3>Designathon</h3><ul class="w-areas"><li>UI UX design</li></ul><span class="w-tag">Case study coming soon</span></div></li>
+
+<li><a class="w-tile" href="aviation.html" style="--c:#E9A7C6"><span class="w-eb"><i></i>Aviation</span><h3>Re-imagining Aviation Safety</h3><ul class="w-areas"><li>Service design</li><li>Experience design</li></ul><span class="w-go" aria-hidden="true">→</span></a></li>
+<li><a class="w-tile" href="coromandel.html" style="--c:#B8D45C"><span class="w-eb"><i></i>Coromandel</span><h3>Bringing a company's story to life</h3><ul class="w-areas"><li>UI design</li></ul><span class="w-go" aria-hidden="true">→</span></a></li>
+<li><a class="w-tile" href="retrofit.html" style="--c:#394CC4"><span class="w-eb"><i></i>Retrofit</span><h3>Rebuilding trust in Retrofit</h3><ul class="w-areas"><li>Service design</li><li>System design</li></ul><span class="w-go" aria-hidden="true">→</span></a></li>
+</ul>
+    </div>
+  </section>
+
+  <!-- Skills: a plain page for now. The film no longer carries these. -->
+  <section id="skills" aria-label="Skills">
+    <div class="sk-inner">
+      <h2 class="act-title"><span>Hiking the mountain of</span><b>Skills</b></h2>
+      <div class="sk-grid">
+        <ol class="sk-timeline">
             <li><span class="yr">2026</span><span class="what"><b>MSc. International Management &amp; Design Innovation</b></span></li>
             <li><span class="yr">2023–25</span><span class="what"><b>Service Designer</b><i>Tata Elxsi Limited</i></span></li>
             <li><span class="yr">2023</span><span class="what"><b>UX Designer</b><i>Tata Elxsi Limited</i></span></li>
@@ -127,17 +94,12 @@
             <li><span class="yr">2021</span><span class="what"><b>Furniture Designer</b><i>Hettich Group</i></span></li>
             <li><span class="yr">2019</span><span class="what"><b>Introduction to Design</b><i>B.des Product Design</i></span></li>
           </ol>
-        </div>
-
-        <div class="act act-services" data-act="services">
-          <ul class="services" id="services">
+        <ul class="sk-services">
             <li>Service Design</li>
             <li>UI UX Design</li>
             <li>Strategic Design</li>
             <li>Design Consultancy</li>
           </ul>
-        </div>
-
       </div>
     </div>
   </section>
@@ -177,6 +139,23 @@
   </section>
 
 </main>
+
+<!-- the surfer, assembled from the same cut-outs the case-study pages use. Local units: feet at (0,0), 0.3 of the character sheet -->
+<div id="surf" aria-hidden="true">
+<svg id="sSvg" viewBox="-100 -188 172 194" width="72" height="81">
+<g id="sFlip">
+<g id="sSplL"><image href="surfer/surf_splashL.webp" x="-98.1" y="-75.9" width="26" height="16"/></g>
+<g id="sSplR"><image href="surfer/surf_splashR.webp" x="44.1" y="-42.9" width="20" height="19"/></g>
+<g id="sPony"><image href="surfer/surf_pony.webp" x="-86.7" y="-178.2" width="58" height="38"/></g>
+<image href="surfer/surf_rider.webp" x="-77.7" y="-183.6" width="146" height="185"/>
+<g id="sArmL"><image href="surfer/surf_armL.webp" x="-93" y="-149.4" width="61" height="50"/></g>
+<g id="sArmR"><image href="surfer/surf_armR.webp" x="-15.3" y="-146.4" width="62" height="35"/></g>
+<g id="sMarks"><image href="surfer/surf_marks.webp" x="-97.5" y="-127.2" width="15" height="14"/></g>
+</g>
+</svg>
+</div>
+
 <script src="main.js" type="module"></script>
+<script src="work.js" type="module"></script>
 </body>
 </html>
