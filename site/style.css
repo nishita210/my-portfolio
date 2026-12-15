@@ -92,7 +92,7 @@ a { color: inherit; }
 .nav nav a:hover { border-bottom-color: var(--ink); }
 
 /* ---------- the film ------------------------------------------------ */
-#story { position: relative; height: 600svh; }   /* how long the film takes to scroll through */
+#story { position: relative; height: 500svh; }   /* the film, then one screen while the water page covers it */
 
 .stage {
   position: sticky;
@@ -373,7 +373,7 @@ a { color: inherit; }
 
 /* ---------- narrow screens -------------------------------------------- */
 @media (max-width: 860px) {
-  #story { height: 480svh; }
+  #story { height: 440svh; }
   .act { padding-top: 76px; }
   .act-title b { font-size: clamp(22px, 7vw, 30px); }
   .act-title { margin-bottom: 10px; }

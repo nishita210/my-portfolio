@@ -3,8 +3,8 @@ import "./cursor.js";
 /* Scroll drives one thing: which frame of the film is on screen. Everything
    that animates is a caption laid over it — the scene itself only scrubs. */
 
-const FRAMES = 192;
-const FRAME_URL = (n) => `story/s${String(n).padStart(3, "0")}.webp`;
+const FRAMES = 86;   // the film is cut there (see CUT_FRAME), so the rest are never loaded
+const FRAME_URL = (n) => `film/s${String(n).padStart(3, "0")}.webp`;   // the film's frames, with the water in the projects page's blue
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const BLEND_STEPS = 12;   // dissolve levels between two frames
 const SETTLE_MS = 140;    // once scrolling stops, land on a whole frame
@@ -15,32 +15,23 @@ const STILL_FRAME = 2;
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const ease = (t) => t * t * (3 - 2 * t);
 
-/* The film runs straight through: she waves for a beat, then dives, rides
-   and climbs at one steady pace, and stands on top for a moment before the
-   projects page arrives. */
-const CUES = [
-  [0.000,   1],   // waving from the left cliff
-  [0.020,   1],   // held, so she can be said hello to
-  [0.930, 192],   // the dive, the ride and the climb in one run
-  [1.000, 192],   // standing on top, both cliffs in shot
-];
+/* The film is cut while she is riding across open water, just before the
+   far cliff starts to fade into shot (it first shows at frame 87 of 192).
+   From there the water page slides up over the held frame until it covers
+   the whole screen, and then the project tabs come in. */
+const CUT_FRAME = 86;
+const HELLO = 0.02;     // held on frame 1 first, so she can be said hello to
+let coverAt = 0.74;     // where in the scroll the water page starts to cover the film (measured below)
 
 /** Where each act sits along the scroll. */
 const ACTS = {
   hero: [0.000, 0.05],
 };
 
-/** Scroll position -> frame, through the cue points above. */
+/** Scroll position -> frame: one steady run to the cut, then held. */
 function frameAt(p) {
-  for (let i = 1; i < CUES.length; i++) {
-    const [p0, f0] = CUES[i - 1];
-    const [p1, f1] = CUES[i];
-    if (p <= p1 || i === CUES.length - 1) {
-      const t = clamp01((p - p0) / (p1 - p0));
-      return f0 + (f1 - f0) * t;
-    }
-  }
-  return FRAMES;
+  if (p <= HELLO) return 1;
+  return 1 + (CUT_FRAME - 1) * clamp01((p - HELLO) / (coverAt - HELLO));
 }
 
 /** How far the viewport has travelled through `el`, 0 before, 1 after. */
@@ -195,6 +186,19 @@ function startStory() {
 
   placeFigure();
   addEventListener("resize", placeFigure);
+
+  /* The water page overlaps the end of this section by one screen. The film
+     plays until it reaches the bottom edge of the screen, and holds from there. */
+  const work = document.getElementById("work");
+  function measureCover() {
+    const travel = story.offsetHeight - innerHeight;
+    if (!work || travel <= 0) return;
+    const crest = work.querySelector(".w-crest");   // the wave edge rises ahead of the page
+    const lead = crest ? crest.offsetHeight : 0;
+    coverAt = clamp01((work.offsetTop - story.offsetTop - innerHeight - lead) / travel);
+  }
+  measureCover();
+  addEventListener("resize", measureCover);
 
   if (REDUCED) {
     acts.forEach((a) => a.classList.add("on"));

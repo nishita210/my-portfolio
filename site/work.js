@@ -226,8 +226,17 @@
   }, { passive: true });
   addEventListener("pointerup", () => { lt = null; }, { passive: true });
   addEventListener("pointercancel", () => { lt = null; }, { passive: true });
+  /* The tabs come in once the water has covered the whole screen, and go
+     again if you scroll back up into the film. */
+  if (!reduce) work.classList.add("arm");
+  function reveal() {
+    if (reduce) { work.classList.add("go"); return; }
+    work.classList.toggle("go", work.getBoundingClientRect().top <= innerHeight * 0.03);
+  }
+  reveal();
+  addEventListener("resize", reveal, { passive: true });
   let sq = false;
-  addEventListener("scroll", () => { if (sq) return; sq = true; requestAnimationFrame(() => { sq = false; syncInside(); }); }, { passive: true });
+  addEventListener("scroll", () => { if (sq) return; sq = true; requestAnimationFrame(() => { sq = false; syncInside(); reveal(); }); }, { passive: true });
   root.addEventListener("pointerleave", () => surf.classList.remove("live"));
   root.addEventListener("pointerenter", () => { if (inside) surf.classList.add("live"); });
   addEventListener("pointerover", (e) => { surf.classList.toggle("big", !!(e.target.closest && e.target.closest("a"))); }, { passive: true });
