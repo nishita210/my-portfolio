@@ -169,33 +169,71 @@
 /* the circle cursor steps aside while the surfer is out */
 html.in-work .cursor { opacity: 0 !important; }
 
-/* ---------- skills: a plain page for now, to be designed ------------- */
+/* ---------- skills: the climber on the cliff above the waves ---------- */
+/* The artwork's paper is the site's paper, so wherever the section is taller than
+   the picture the sky simply continues. Wide screens show the whole picture
+   (2400x1707, ratio 0.711); on phones it is cropped to the cliff and the waves. */
 #skills {
+  --sk-art-h: 71.13vw;
   position: relative;
+  isolation: isolate;
+  overflow: clip;
   min-height: 100vh;
-  min-height: 100svh;
-  padding: clamp(90px, 16vh, 190px) var(--gutter) clamp(80px, 12vh, 160px);
+  min-height: max(100svh, var(--sk-art-h));
+  padding: clamp(90px, 14vh, 170px) var(--gutter) calc(var(--sk-art-h) * 0.22 + 20px);  /* the waves take the bottom fifth of the picture */
   background: var(--paper);
 }
+/* the picture is a box of its own so the lettering can sit on the cliff at any size */
+#skills .sk-art {
+  position: absolute; right: 0; bottom: 0; z-index: -1;
+  width: 100%; height: var(--sk-art-h);
+  container-type: inline-size;
+  pointer-events: none;
+}
+#skills .sk-art img {
+  display: block; width: 100%; height: 100%;
+  user-select: none;
+}
+/* chalk lettering on the cliff, in the hand of the "what i am / what i offer" cliffs */
+#skills .sk-offer { position: absolute; inset: 0; color: #fbf6ea; font-family: "Patrick Hand", "Caveat", "Comic Sans MS", cursive; font-weight: 400; letter-spacing: 0.01em; text-shadow: 0 0 .3em rgba(251, 246, 234, .18); }
+#skills .sk-offer p, #skills .sk-offer ul, #skills .sk-offer li { margin: 0; padding: 0; list-style: none; }
+#skills .sk-offer .ln { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); white-space: nowrap; line-height: 1; font-size: 2.7cqw; transform: rotate(-5deg); transform-origin: 0 60%; }
+/* keep the words clear of the cliff and the climber on the right */
 #skills .sk-inner { max-width: var(--wide); margin-inline: auto; }
+/* the title is set exactly like "Surfing the wave of Design" on the project page */
+#skills .sk-title {
+  margin: 0 0 clamp(18px, 5vh, 56px);
+  max-width: 11em;
+  font: 400 clamp(38px, 5.2vw, 76px)/1.03 Figtree, system-ui, sans-serif;
+  letter-spacing: -.02em;
+  text-wrap: wrap;
+  color: var(--ink);
+}
+#skills mark { background: linear-gradient(transparent 58%, #F4AA78 58%); color: inherit; }
 #skills .sk-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(30px, 6vw, 90px);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   margin-top: clamp(22px, 4vh, 44px);
 }
-.sk-timeline { list-style: none; margin: 0; padding: 0; max-width: 560px; display: grid; gap: clamp(8px, 1.4vh, 16px); }
+.sk-timeline { list-style: none; margin: 0; padding: 0; max-width: min(560px, 52vw); display: grid; gap: clamp(8px, 1.4vh, 16px); }
 .sk-timeline li { display: grid; grid-template-columns: 4.6em 1fr; gap: 1.1em; align-items: baseline; }
 .sk-timeline .yr { text-align: right; font-weight: 500; font-size: clamp(14px, 1.3vw, 19px); white-space: nowrap; }
 .sk-timeline .what b { display: block; font-weight: 500; font-size: clamp(13px, 1.25vw, 18px); }
 .sk-timeline .what i { font-style: normal; color: var(--ink-soft); font-size: 0.9em; }
-.sk-services { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(8px, 1.6vh, 20px); text-align: center; }
-.sk-services li { font: 400 clamp(19px, 2.6vw, 38px)/1.25 var(--display); }
 
 @media (max-width: 860px) {
+  /* phones: the picture is cropped to the cliff and waves, and the words sit above its cliff top */
+  #skills {
+    --sk-art-h: clamp(340px, 58svh, 560px);
+    --sk-art-w: max(100vw, calc(var(--sk-art-h) * 1.406));   /* never narrower than the screen */
+    min-height: 100svh;
+    padding-bottom: calc(var(--sk-art-w) / 1.406 * 0.64);   /* the cliff top sits 40% of the way down the picture; the sky above it is empty */
+  }
+  #skills .sk-art { width: var(--sk-art-w); height: calc(var(--sk-art-w) / 1.406); }
+  .sk-timeline { max-width: 100%; }
+  #skills .sk-title { font-size: clamp(36px, 11vw, 52px); margin-bottom: 18px; }
   #skills .sk-grid { grid-template-columns: minmax(0, 1fr); }
   .sk-timeline { gap: 6px; }
   .sk-timeline li { grid-template-columns: 5.4em 1fr; gap: 10px; }
-  .sk-services { text-align: left; margin-top: 12px; }
 }
