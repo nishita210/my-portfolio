@@ -3,42 +3,459 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Earth observation data for food systems — Nishita Gupta</title>
-<meta name="description" content="Service design | UI UX design, 2026. Earth observation data for food systems.">
+<title>Application of earth observation data for food system &mdash; Nishita Gupta</title>
+<meta name="description" content="UI UX and service design for Grove: an app, website and starter kit that make Earth Observation data accessible and actionable for people who want to grow their own food.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏄</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FEF8F2;--ink:#0E1832;--sl:#495365;--ln:#E4DCD0;--acc:#1B4332;--acc2:#E4F1DE;--ghost:#D2E6CD;--stat:#1B4332;--pk:#8CC79B;--mk:#E1EDB4;--pd:#2F7D4F;--or:#F0904F;--cb:#394CC4;--gn:#D7E6CF;--gd:#2F7D4F;--hand:"Caveat",cursive}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg) radial-gradient(#d8d0c4 1px,transparent 1px) 0 0/28px 28px;color:var(--ink);font:400 16px/1.65 Figtree,system-ui,sans-serif}
+img{max-width:100%;display:block}a{color:inherit}
+.pbar{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:40}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:4px;background:rgba(254,248,242,.92);border:1px solid var(--ln);border-radius:999px;padding:5px;backdrop-filter:blur(8px)}
+.nav a{padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:500;font-size:14px}
+.nav a.on{background:var(--ink);color:var(--bg)}
+.shell{max-width:1140px;margin:0 auto;padding:110px 24px 80px;display:grid;grid-template-columns:172px minmax(0,1fr);gap:44px}
+main{min-width:0}
+/* rail */
+.side{position:sticky;top:110px;align-self:start;font-size:14.5px}
+.side h3{font:600 24px/1 var(--hand);margin:0 0 14px;color:var(--sl)}
+.side ol{list-style:none;margin:0;padding:0;position:relative;display:flex;flex-direction:column;gap:12px}
+.side ol::before,.side ol::after{content:"";position:absolute;left:10px;top:11px;width:2px}
+.side ol::before{bottom:11px;background:var(--ln)}
+.side ol::after{height:calc((100% - 22px)*var(--prog,0));background:var(--ink);transition:height .25s}
+.side a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--sl);position:relative;z-index:1;white-space:nowrap;height:22px}
+.side a i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--ln);font:normal 600 10.5px/18px Figtree;text-align:center;color:var(--sl);transition:.25s}
+.side a.done i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.side a.on{color:var(--ink);font-weight:600}.side a.on i{background:var(--acc);border-color:var(--ink);color:var(--ink);transform:scale(1.18)}
+.hl{margin-top:24px;display:flex;gap:8px;align-items:center;font:500 13px/1.2 Figtree;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:9px 13px;cursor:pointer;transition:.2s}
+.hl::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--pk);border:1.5px solid var(--ink)}
+.hl[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mc .hl{background:var(--bg)}.mc .hl[aria-pressed=true]{background:var(--ink)}
+/* type */
+h1{font-size:clamp(34px,5vw,56px);font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:8px 0 14px;max-width:14em}
+h2{font-size:clamp(24px,3vw,34px);font-weight:400;line-height:1.18;letter-spacing:-.01em;margin:0;max-width:24em}
+mark{background:linear-gradient(transparent 58%,var(--mk) 58%);color:inherit}
+.bc,.sub{color:var(--sl);margin:0}.sub{font-size:18px;max-width:34em}
+.lab{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:0 0 14px;padding:6px 13px;border-radius:999px;background:var(--mk)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:1px solid var(--ln);margin:26px 0;padding-top:16px}
+.k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sl)}.v{margin-top:2px}
+.dots{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:26px;font:600 20px var(--hand)}
+.dots a,.dots span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font:600 16px Figtree;transition:transform .2s}
+.dots a:hover{transform:translateY(-4px) scale(1.08)}.dots a.on{outline:2px solid var(--ink);outline-offset:3px}
+.herow{background:var(--acc);border-radius:24px;padding:clamp(14px,3vw,34px) clamp(14px,3vw,34px) 0;overflow:hidden}
+.herow img{border-radius:14px 14px 0 0;width:100%;height:auto}
+/* at a glance */
+.glance{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:14px;margin-top:70px}
+.gc{position:relative;border:1.5px solid var(--ink);border-radius:20px;padding:20px 20px 22px;background:var(--c)}
+.gc.pk::after,.gc.ac::after{content:"\2192";position:absolute;right:-24px;top:24px;width:34px;height:34px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);display:grid;place-items:center;font:600 17px/1 Figtree;z-index:2}
+.gc h4{font:600 24px/1 var(--hand);margin:16px 0 8px;color:var(--sl)}
+.gc.pk{--c:var(--mk)}.gc.ac{--c:var(--acc);box-shadow:5px 5px 0 var(--ink)}.gc.gn{--c:var(--gn)}
+.gc b{display:block;font:600 28px/1 var(--hand);margin-bottom:10px}
+.gc p{margin:0;font-size:16px;line-height:1.55}
+.gc ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.gc li{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;line-height:1.4}
+.gc li::before{content:"";flex:none;width:9px;height:9px;margin-top:7px;border-radius:50%;background:var(--ink)}
+.gc li a{text-decoration:none}.gc li a:hover{text-decoration:underline}
+.gc li em{font:normal 600 11px/1 Figtree;margin-left:6px;padding:3px 6px;border-radius:999px;background:var(--bg);border:1px solid var(--ink);vertical-align:2px;white-space:nowrap}
+.mc{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.mc b{font:600 26px/1 var(--hand);margin-right:4px}
+.mc a{background:var(--mk);border:1.5px solid var(--ink);border-radius:999px;padding:5px 13px;font-size:14px;line-height:1.35;text-decoration:none}
+.mc a:hover{background:var(--acc)}
+.mc .hl{margin:0 0 0 auto}
+.intro{margin:58px 0 0;font:600 26px/1.2 var(--hand);color:var(--sl)}
+.key{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;margin:14px 0 0;font-size:14px;color:var(--sl)}
+.kp{border:1.5px solid var(--ink);border-radius:999px;padding:4px 13px;color:var(--ink);font-weight:500}
+.kp.p{background:var(--mk)}.kp.s{background:var(--acc)}.kp.o{background:var(--gn)}
+/* steps */
+.step{margin-top:clamp(64px,9vh,104px);scroll-margin-top:90px;transition:opacity .3s}
+.sh{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.sh h2{font-weight:600;letter-spacing:-.015em}
+.n{flex:none;min-width:1.5em;font:600 clamp(80px,9.5vw,118px)/.8 var(--hand);color:var(--ghost);letter-spacing:-.02em;user-select:none}
+.phase{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--pd);margin:4px 0 7px}
+.lead{color:var(--sl);font-size:18px;max-width:38em;margin:0 0 26px}
+.evs{display:grid;gap:16px;margin:0 0 26px;grid-template-columns:var(--cols,1fr);align-items:start}
+figure{margin:0}
+.evs img,.a img{border-radius:16px;border:1px solid var(--ln);background:#fff;width:100%;height:auto}
+figcaption{font:600 21px/1.15 var(--hand);color:var(--sl);margin-top:7px}
+/* the ledger */
+.led{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:6px 22px}
+.r{display:grid;grid-template-columns:124px minmax(0,1fr);gap:4px 22px;padding:13px 0;border-top:1px dashed var(--ln);align-items:start}
+.r:first-child{border-top:0}
+.r>b{font:600 25px/1.1 var(--hand);color:var(--sl);padding-top:2px}
+.r p{margin:0}
+.r.dec{padding:12px 0 14px}.r.dec>b{color:var(--ink)}
+.r.dec>div{background:var(--acc);border:2px solid var(--ink);border-radius:14px;padding:13px 17px;box-shadow:4px 4px 0 var(--ink);margin-right:5px;font-weight:600;font-size:18px;line-height:1.4}
+.r.pr>b{color:var(--pd)}.r.why>b{color:var(--cb)}.r.out>b{color:var(--gd)}
+.pt{border-left:4px solid var(--pk);padding-left:14px}
+.r.out p{position:relative;padding-left:26px}
+.r.out p::before{content:"";position:absolute;left:3px;top:.45em;width:12px;height:7px;border-left:3px solid var(--gd);border-bottom:3px solid var(--gd);transform:rotate(-45deg)}
+.fl{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.fl li{background:var(--mk);border-radius:999px;padding:5px 13px;font-size:14.5px;line-height:1.35}
+.q{font:600 25px/1.2 var(--hand);color:var(--ink);margin:0 0 10px;padding-left:14px;border-left:4px solid var(--pk)}
+/* numbers at a glance */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.stat{background:var(--acc2);border-radius:18px;padding:18px 20px 20px}
+.stat b{display:block;font:600 clamp(30px,3.6vw,46px)/1 Figtree,system-ui,sans-serif;color:var(--stat);letter-spacing:-.02em}
+.stat span{display:block;margin-top:9px;font-size:15px;line-height:1.35;color:var(--stat);font-weight:500}
+/* the story */
+.story{margin:2px 0 0}
+.story p{margin:0 0 18px;font-size:18px;line-height:1.7;max-width:40em}
+.story .turn{max-width:none;background:var(--acc);border:2px solid var(--ink);border-radius:14px;padding:13px 18px;box-shadow:4px 4px 0 var(--ink);margin:6px 0 22px;text-wrap:balance;font-weight:600;font-size:19px;line-height:1.45}
+.story .turn:first-child{margin-top:0}
+.story .fl{margin:0 0 20px}
+.story .q{margin:0 0 16px;font-size:27px}
+.hook{margin:24px 0 0;font:600 27px/1.2 var(--hand);color:var(--sl)}
+.hook::after{content:" \2193";color:var(--pd)}
+.dc .story{margin-top:2px}
+/* my part */
+.mine{display:flex;gap:14px;align-items:flex-start;margin:16px 0 0;padding:13px 18px;border-radius:16px;background:var(--mk);border:1.5px solid var(--ink);font-size:16px;line-height:1.5;transition:box-shadow .3s,transform .3s}
+.mine p{margin:0}
+.mine span{flex:none;font:600 24px/1 var(--hand);transform:rotate(-3deg);background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:10px}
+.mine.team{background:none;border:1.5px dashed #c9c2b7;color:var(--sl)}
+.mine.team span{background:none;color:var(--sl);padding:6px 0;transform:none}
+body.showmine .step:not(.has-mine) .evs,body.showmine .step:not(.has-mine) .led,body.showmine .step:not(.has-mine) .story,body.showmine .step:not(.has-mine) .dc{opacity:.32}
+body.showmine .mine:not(.team){box-shadow:0 0 0 5px var(--acc)}
+.evs,.led,.dc,.story{transition:opacity .3s}
+/* decision rows with before / after */
+.dc{margin-top:34px}
+.dc h3{font:600 30px/1 var(--hand);margin:0 0 14px}
+.dc h3 i{font:normal 600 12px Figtree;letter-spacing:.14em;text-transform:uppercase;color:var(--sl);margin-right:10px;vertical-align:3px}
+.ba{display:grid;grid-template-columns:minmax(150px,.62fr) 54px minmax(0,1.7fr);gap:6px;align-items:center;margin:0 0 16px}
+.dc.solo{display:grid;grid-template-columns:minmax(170px,230px) minmax(0,1fr);gap:0 24px;align-items:start}
+.dc.solo h3{grid-column:1/-1}
+.dc.solo .ba{margin:0}
+.ba.solo{grid-template-columns:1fr}
+.tag{display:inline-block;font:600 20px/1 var(--hand);padding:4px 11px;border-radius:10px;margin-bottom:8px}
+.b .tag{background:#ECE6DA;color:var(--sl)}.a .tag{background:var(--gn);color:var(--gd)}
+.b img{transform:rotate(-2deg);border:6px solid #fff;border-radius:6px;box-shadow:0 10px 22px -12px rgba(14,24,50,.55);aspect-ratio:1/1.05;object-fit:cover;width:100%}
+.qc{transform:rotate(-1.5deg);background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:14px 16px;box-shadow:4px 4px 0 var(--pk)}
+.qc .q{font-size:22px;margin:0;border:0;padding:0}
+.qc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px;line-height:1.35}
+.qc li{display:flex;gap:8px}.qc li::before{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--or)}
+.ar svg{width:100%;height:auto;stroke:var(--pk);fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.a img{aspect-ratio:16/10;object-fit:cover}
+/* outcome */
+.outc{margin-top:clamp(90px,14vh,150px)}
+.outc h2{margin:0 0 26px}
+.mets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.met{border-radius:20px;padding:22px;background:var(--acc);border:1.5px solid var(--ink)}.met:nth-child(2){background:var(--acc2)}.met:nth-child(3){background:#E1EDB4}
+.met b{display:block;font-size:clamp(38px,5vw,58px);font-weight:600;line-height:1;letter-spacing:-.02em}.met span{display:block;margin-top:8px;font-size:15px}
+.mnote{font:600 21px/1.2 var(--hand);color:var(--sl);margin:10px 0 0}
+.refs{font-size:14px;color:var(--sl);margin-top:36px}.refs a{display:block;margin-top:4px;overflow-wrap:anywhere}
+.next{display:flex;gap:14px;flex-wrap:wrap;margin-top:60px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+.btn.g{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.glance{grid-template-columns:1fr}.gc.pk::after,.gc.ac::after{display:none}}
+@media(max-width:600px){.nav a{padding:8px 11px;font-size:13px;white-space:nowrap}}
+@media(max-width:900px){
+ .shell{grid-template-columns:1fr;padding-top:90px}.side{display:none}
+ .strip{grid-template-columns:1fr 1fr}.mets{grid-template-columns:1fr}
+ .evs{grid-template-columns:1fr!important}
+ .r{grid-template-columns:1fr;gap:2px}.r>b{font-size:23px}.led{padding:4px 16px}
+ .ba{grid-template-columns:1fr;gap:4px}.dc.solo{grid-template-columns:1fr;gap:4px}.ba.solo{grid-template-columns:minmax(150px,260px);margin-bottom:16px}.ar{width:54px;transform:rotate(90deg);margin:6px 0 6px 40px}
+ .b{max-width:260px}
+ .n{font-size:64px;min-width:1.25em}.sh{gap:8px}
+ .story p{font-size:17px}.story .turn{font-size:18px}.hook{font-size:25px}
+ .mine{flex-direction:column;gap:8px}
+ .mc .hl{margin:6px 0 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* --- tourism: plum accent needs light text on it --- */
+.side a.on i{color:var(--bg)}
+.story .turn{color:var(--bg);border-color:var(--acc);box-shadow:4px 4px 0 var(--pk)}
+.gc.ac{color:var(--bg);box-shadow:5px 5px 0 var(--pk);border-color:var(--acc)}
+.gc.ac b{color:var(--bg)}
+.gc.pk::after,.gc.ac::after{display:none}  /* no arrow badges between the three cards */
+.kp.s{color:var(--bg)}
+.mc a:hover{background:var(--pk)}
+.mc .hl[aria-pressed=true]{background:var(--ink)}
+:root{--pt:#D2E6CD}
+/* hero */
+.herow.ui{position:relative;padding:clamp(52px,5vw,68px) clamp(14px,3vw,30px) 0;background:var(--acc)}
+.uitag{display:inline-block;background:var(--bg);color:var(--acc);font:600 12px/1 Figtree;letter-spacing:.16em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.uicap{position:absolute;right:clamp(16px,3vw,32px);top:clamp(14px,2.6vw,26px);margin:0;font:600 24px/1 var(--hand);color:#DCEBD4}
+.phones{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(4px,.8vw,10px);align-items:end;margin-top:clamp(2px,.6vw,10px)}
+.phones a{display:block;transform:translateY(var(--dy,3%));transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.phones a:nth-child(1),.phones a:nth-child(3),.phones a:nth-child(5){--dy:14%}
+.phones a:hover{transform:translateY(calc(var(--dy) - 4%))}
+.phones img{width:100%;height:auto;filter:drop-shadow(0 16px 22px rgba(0,0,0,.38))}
+/* annotated screens */
+.screen{display:grid;grid-template-columns:minmax(230px,310px) minmax(0,1fr);gap:26px;align-items:center;margin:0 0 26px}
+.screen.two{grid-template-columns:minmax(320px,480px) minmax(0,1fr)}
+.plate{background:var(--pt);border-radius:22px;padding:26px 22px;display:flex;gap:14px;justify-content:center;align-items:flex-start}
+.pw{position:relative;flex:1 1 0;max-width:222px}
+.pw img{width:100%;height:auto;filter:drop-shadow(0 14px 16px rgba(20,50,35,.28))}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--bg);border:2px solid #fff;display:grid;place-items:center;font:600 13px/1 Figtree;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:transform .2s,background .2s}
+.pin.on{transform:translate(-50%,-50%) scale(1.3);background:var(--pd)}
+.ann{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ann li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;background:#fff;border:1px solid var(--ln);border-radius:14px;transition:border-color .2s,background .2s}
+.ann li>i{width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font:normal 600 13px/1 Figtree;margin-top:1px}
+.ann li b{display:block;font-weight:600;font-size:16px;line-height:1.3}.ann li span{display:block;font-size:14.5px;color:var(--sl);line-height:1.45;margin-top:1px}
+.ann li.on{border-color:var(--ink);background:#F3FAF1}
+/* flow + jobs */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,2.4vw,28px);background:var(--pt);border-radius:22px;padding:22px clamp(14px,2.4vw,26px) 16px;margin:0 0 14px}
+.fs{position:relative;display:block;text-decoration:none;text-align:center}
+.fs img{width:100%;max-width:150px;height:auto;margin:0 auto;filter:drop-shadow(0 10px 12px rgba(20,50,35,.25));transition:transform .3s}
+.fs:hover img{transform:translateY(-6px)}
+.fs span{display:block;margin-top:8px;font:600 22px/1.1 var(--hand);color:var(--ink)}
+.fs span i{font:normal 600 12px/1 Figtree;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--acc);color:var(--bg);margin-right:6px;vertical-align:2px}
+.fs:not(:last-child)::after{content:"\2192";position:absolute;right:calc(clamp(10px,2.4vw,28px) / -2 - 9px);top:34%;font:600 26px/1 var(--hand);color:var(--pd)}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 26px}
+.job{border:1.5px solid var(--ink);border-radius:18px;padding:14px 18px 16px;text-decoration:none;display:block;transition:transform .2s}
+.job:hover{transform:translateY(-4px)}
+.job:nth-child(1){background:var(--mk)}.job:nth-child(2){background:var(--pt)}.job:nth-child(3){background:var(--gn)}
+.job b{display:block;font:600 28px/1 var(--hand)}.job span{display:block;font-size:14.5px;line-height:1.45;margin-top:5px}
+.job em{display:inline-block;font:normal 600 11px/1 Figtree;margin-top:9px;padding:4px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--ink)}
+/* text runs the full width of the column: starts at the left, ends at the right */
+.story p,.lead{max-width:none}
+@media(min-width:700px){
+ .story p,.lead{text-align:justify;text-wrap:pretty}
+ .story .turn{text-wrap:wrap;text-align:left}
+}
+/* a step with no opening line gets a little more air under its heading */
+.nolead .sh{margin-bottom:28px}
+.story.pre{margin:0 0 26px}
+.story.pre p{margin:0}
+/* step 1: both photos share one height */
+#s1 .evs{align-items:stretch}#s1 .evs figure{display:flex}#s1 .evs img{height:auto;align-self:stretch;object-fit:cover}
+/* three pillars (step 4) */
+.pils{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:2px 0 0}
+.pil{border:1.5px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.pil:nth-child(1){background:var(--gn)}.pil:nth-child(2){background:var(--mk)}.pil:nth-child(3){background:var(--pt)}
+.pil b{display:block;font:600 19px/1.25 Figtree,system-ui,sans-serif}
+.pil span{display:block;font-size:15.5px;line-height:1.55;margin-top:8px}
+/* the three challenges */
+.chals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 26px}
+.chal{border:1.5px solid var(--ink);border-radius:18px;padding:20px 22px 22px}
+.chal:nth-child(1){background:var(--mk)}.chal:nth-child(2){background:var(--pt)}.chal:nth-child(3){background:var(--gn)}
+.chal img{height:58px;width:auto;margin:0 0 14px}
+.chal b{display:block;font:600 30px/1 var(--hand)}
+.chal span{display:block;font-size:16px;line-height:1.5;margin-top:8px}
+/* prototype strip */
+/* the prototype photos: four separate pictures, each with its words, in one box */
+.pflow{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,2.4vw,28px);background:var(--pt);border-radius:22px;padding:22px clamp(14px,2.4vw,26px) 18px;margin:0 0 26px}
+.pf{position:relative;margin:0;text-align:center}
+.pf img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:16px;box-shadow:0 10px 14px rgba(20,50,35,.22)}
+.pf figcaption{margin-top:12px;font:600 20px/1.15 var(--hand);color:var(--ink)}
+/* outcome cards */
+.ocards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.oc{border-radius:20px;padding:22px;background:var(--acc);color:var(--bg);border:1.5px solid var(--ink)}
+.oc:nth-child(2){background:var(--pt);color:var(--ink)}.oc:nth-child(3){background:var(--pk);color:var(--ink)}
+.oc i{font:normal 500 13px ui-monospace,monospace;opacity:.8}.oc b{display:block;font-weight:600;font-size:22px;line-height:1.2;margin:6px 0 6px}.oc span{display:block;font-size:15px;line-height:1.5}
+@media(max-width:900px){
+ .screen,.screen.two{grid-template-columns:1fr;gap:14px}.plate{padding:22px 14px}
+ .flow{grid-template-columns:repeat(5,minmax(112px,1fr));overflow-x:auto}.fs:not(:last-child)::after{display:none}
+ .jobs,.ocards,.chals,.pils{grid-template-columns:1fr}
+ .pflow{grid-template-columns:1fr 1fr}
+ .phones{grid-template-columns:repeat(5,minmax(120px,1fr));overflow-x:auto;overflow-y:hidden;padding-bottom:0}
+ .uicap{display:none}
+}
+
+:root{--gv:#1B4332}
+.herow.ui{position:relative;padding:clamp(48px,5vw,64px) clamp(14px,3vw,30px) 0;background:var(--gv)}
+.uicap{position:absolute;right:clamp(16px,3vw,32px);top:clamp(14px,2.6vw,26px);margin:0;font:600 24px/1 var(--hand);color:#BFDCC8}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,250px));justify-content:center;gap:clamp(10px,3vw,40px);align-items:end}
+.phones a{display:block;transform:translateY(var(--dy,4%));transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.phones a:nth-child(2){--dy:10%}
+.phones a:hover{transform:translateY(calc(var(--dy) - 4%))}
+.phones img{width:100%;height:auto;border-radius:0;filter:drop-shadow(0 16px 22px rgba(0,0,0,.4))}
+.mc a{color:var(--ink)}
+/* research: four cards beside the cluster diagram */
+.res{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;align-items:start;margin:0 0 26px}
+.pils.one{grid-template-columns:1fr;margin:0}
+.cl img{display:block;width:100%;height:auto;border:0;border-radius:0;background:none}
+/* themes */
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 26px}
+.th{border:1.5px solid var(--ink);border-radius:18px;padding:18px 20px 20px;background:var(--acc2)}
+.th small{display:block;font:600 12px/1 Figtree;letter-spacing:.16em;text-transform:uppercase;color:var(--gv)}
+.th b{display:block;font:600 19px/1.3 Figtree,system-ui,sans-serif;margin:11px 0 10px}
+.th em{display:block;font-size:15px;line-height:1.5;color:var(--sl)}
+.th em::before{content:"\2192\00a0"}
+/* the two kit photos */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 26px;align-items:stretch}
+.duo img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
+/* annotated screens */
+.screen{display:grid;grid-template-columns:minmax(230px,310px) minmax(0,1fr);gap:26px;align-items:center;margin:0 0 26px}
+.plate{background:var(--pt);border-radius:22px;padding:26px 22px;display:flex;gap:14px;justify-content:center;align-items:flex-start}
+.pw{position:relative;flex:1 1 0;max-width:222px}
+.pw img{width:100%;height:auto;border:0;background:none;filter:drop-shadow(0 14px 16px rgba(20,50,35,.28))}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--gv);color:#fff;border:2px solid #fff;display:grid;place-items:center;font:600 13px/1 Figtree;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:transform .2s,background .2s}
+.pin.on{transform:translate(-50%,-50%) scale(1.3);background:var(--gd)}
+.ann{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ann li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;background:#fff;border:1px solid var(--ln);border-radius:14px;transition:border-color .2s,background .2s}
+.ann li>i{width:26px;height:26px;border-radius:50%;background:var(--gv);color:#fff;display:grid;place-items:center;font:normal 600 13px/1 Figtree;margin-top:1px}
+.ann li b{display:block;font-weight:600;font-size:16px;line-height:1.3}.ann li span{display:block;font-size:14.5px;color:var(--sl);line-height:1.45;margin-top:1px;text-align:left}
+.ann li.on{border-color:var(--ink);background:var(--acc2)}
+/* web screens in a browser frame, with the notes beneath */
+.screen.web,.screen.wid{grid-template-columns:1fr;gap:16px}
+.screen.web .plate{padding:clamp(14px,3vw,30px)}
+.screen.web .ann{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.bw{width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 14px 26px rgba(20,50,35,.25)}
+.bar{display:flex;gap:6px;align-items:center;height:26px;padding:0 12px;background:#EEF2EC;border-bottom:1px solid #DCE3D8}
+.bar i{width:9px;height:9px;border-radius:50%;background:#C5CEC1}
+.web .pw{max-width:none;width:100%}
+.web .pw img{filter:none;display:block}
+/* the four widget cards */
+.plate.g4{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.4vw,26px);align-items:center;padding:clamp(18px,3vw,32px)}
+.plate.g4 .pw{max-width:none}
+.screen.wid .ann{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+/* the ecosystem */
+.eco{margin:0 0 22px}.eco img{width:100%;height:auto;border-radius:18px;border:0;display:block}
+.feats{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
+.feats li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;background:var(--acc2);border:1.5px solid var(--ink);border-radius:14px}
+.feats li>i{width:26px;height:26px;border-radius:50%;background:var(--gv);color:#fff;display:grid;place-items:center;font:normal 600 13px/1 Figtree}
+.feats li span{font-size:15.5px;line-height:1.4}
+@media(max-width:900px){
+ .screen{grid-template-columns:1fr;gap:14px}.plate{padding:22px 14px}
+ .res{grid-template-columns:1fr}.themes{grid-template-columns:1fr 1fr}
+ .phones{grid-template-columns:repeat(3,minmax(0,1fr))}.uicap{display:none}
+}
+@media(max-width:700px){.screen.web .plate{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.screen.web .bw{min-width:640px}}
+@media(max-width:600px){.themes,.duo,.plate.g4{grid-template-columns:1fr}.pw{max-width:260px}.plate.g4 .pw{max-width:none}}
+
+/* ===== agritech ===== */
+.pin,.ann li>i{color:#fff}
+.uicap{color:#BFDCC8}
+.mc a:hover{background:var(--pk)}
+.evs img.bare{border:0;background:none;border-radius:0}
+.sub3{font:600 28px/1 var(--hand);margin:0 0 12px;color:var(--sl)}
+.mtitle{font:600 clamp(26px,3.4vw,36px)/1.15 Figtree,system-ui,sans-serif;margin:2px 0 8px;letter-spacing:-.01em}
+.mtitle mark{background:linear-gradient(transparent 34%,var(--mk) 34%);padding:0 .14em;margin:0 -.14em}
+.img-zoom,img.zoom{cursor:zoom-in}
+/* the insight diagram sits straight on the page, no box behind it, and a little larger */
+.res{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px}
+.cl{margin:0;background:none;border:0;border-radius:0;padding:0}
+.cl img{display:block;width:100%;height:auto}
+@media(min-width:1420px){.screen.web{margin-right:-140px}}
+@media(max-width:900px){.res{grid-template-columns:1fr}.cl{max-width:560px;margin-inline:auto}}
+/* stakeholders: one card per group */
+.stk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 26px}
+.sc{border:1.5px solid var(--ink);border-radius:18px;background:#fff;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.sch{padding:14px 18px;background:var(--gn);border-bottom:1.5px solid var(--ink)}
+.sc:nth-child(3n+2) .sch{background:var(--mk)}.sc:nth-child(3n) .sch{background:var(--pt)}
+.sch b{display:block;font:600 19px/1.25 Figtree,system-ui,sans-serif}
+.sc dl{margin:0;padding:14px 18px 18px;display:grid;gap:14px;align-content:start}
+.sc dt{font:600 11.5px/1 Figtree,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--pd);margin:0 0 6px}
+.sc dd{margin:0;font-size:15px;line-height:1.45}
+.sc dd b{display:block;font-weight:600;font-size:16px}
+.sc dd .role{display:block;color:var(--sl);font-size:14.5px;margin-top:1px}
+.sc .tl{display:flex;flex-wrap:wrap;gap:6px}
+.sc .tl span{background:var(--acc2);border:1.5px solid var(--ink);border-radius:999px;padding:3px 11px;font-size:13.5px;line-height:1.35}
+.sc .cs{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:var(--sl)}
+@media(max-width:1000px){.stk{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.stk{grid-template-columns:1fr}}
+/* data visualisation: the three maps with their notes, then the theories */
+.viz{grid-template-columns:minmax(260px,420px) minmax(0,1fr);gap:28px;align-items:start}
+.viz .vf{position:relative;margin:0}
+.viz .vf img{display:block;width:100%;height:auto;border:0;background:none;border-radius:0}
+.viz .vf figcaption{margin-top:6px;font:400 13px/1.4 Figtree,system-ui,sans-serif;color:var(--sl)}
+.viz .ann{display:grid;align-self:stretch;grid-template-rows:37fr 33fr 30fr;gap:10px;padding-bottom:22px}
+.viz .ann li{align-self:center}
+.pils.two{grid-template-columns:1fr 1fr;margin:0 0 22px}
+.pils.two .pil:nth-child(4){background:var(--acc2)}
+.pil em{display:block;font-style:normal;font-size:13px;line-height:1.4;color:var(--sl);margin-top:9px}
+.tmh{margin-top:6px}
+@media(max-width:900px){.viz{grid-template-columns:1fr}.viz .vf{max-width:420px;margin-inline:auto}.viz .ann{grid-template-rows:none;padding-bottom:0}}
+@media(max-width:600px){.pils.two{grid-template-columns:1fr}}
+/* turning point: four stops on a winding ribbon, all in one screen; barriers and theories follow below */
+.drpath{position:relative;container-type:inline-size;aspect-ratio:876/500;margin:8px 0 34px}
+.drpath svg{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%);mask-image:linear-gradient(90deg,transparent 0,#000 9%)}
+.drsl{list-style:none;margin:0;padding:0}
+.drs{position:absolute;left:var(--x);top:var(--y);width:24.66%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:var(--mk);border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--pk);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:0 2.2cqw;box-sizing:border-box}
+.drs small{display:block;font:600 clamp(10.5px,1.42cqw,13px)/1.2 Figtree,system-ui,sans-serif;color:var(--pd);margin:0 0 .5em}
+.drs b{display:block;font:600 clamp(11.5px,1.5cqw,14px)/1.27 Figtree,system-ui,sans-serif;color:var(--ink)}
+.drgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin:0 0 26px;align-items:start}
+.drh{font:600 12px/1 Figtree,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--pd);margin:0 0 11px}
+.drbar{border:1.5px solid var(--ink);border-radius:18px;background:#fff;padding:20px 22px 22px}
+.drbar ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.drbar li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.45}
+.drbar li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--mk);border:1.5px solid var(--ink);margin-top:.42em;box-sizing:content-box}
+.drgrid .pils.one{gap:12px}
+@media(max-width:900px){.drgrid{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .drpath{aspect-ratio:auto;display:flex;flex-direction:column;margin-bottom:24px}
+  .drpath svg{display:none}
+  .drsl{position:relative;display:grid;gap:14px;padding-left:38px}
+  .drsl::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:22px;border-radius:11px;
+    background:linear-gradient(90deg,#1B4332 0 4px,transparent 4px 6px,#2F7D4F 6px 10px,transparent 10px 12px,#8CC79B 12px 16px,transparent 16px 18px,#D2E6CD 18px 22px)}
+  .drs{position:relative;left:auto;top:auto;transform:none;width:auto;aspect-ratio:auto;border-radius:22px;align-items:flex-start;text-align:left;padding:16px 18px}
+  .drs small{font-size:12px}.drs b{font-size:16.5px}
+}
+/* click to enlarge */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(14,24,50,.86);overflow:auto;padding:clamp(14px,4vw,40px);cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{display:block;margin:0 auto;width:min(1600px,100%);height:auto;border-radius:12px;background:#fff}
+.lb button{position:fixed;right:16px;top:12px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:600 22px/1 Figtree;cursor:pointer;z-index:2}
+</style>
 </head>
-<body class="case">
-<div class="cursor" id="cursor" aria-hidden="true"></div>
-
-<header class="nav">
-  <a class="nav-name" href="index.html">Nishita Gupta</a>
-  <nav>
-    <a href="index.html#projects-list">Projects</a>
-    <a href="index.html#contact">Contact</a>
-    <a href="cv.html">CV</a>
-  </nav>
-</header>
-
-<main class="case-body">
-  <a class="back" href="index.html#projects-list">Back to the work</a>
-
-  <!-- The sheet carries the project's own title, so ours is for screen
-       readers and search results only. -->
-  <h1 class="sr-only">Earth observation data for food systems</h1>
-  <p class="case-meta">Service design | UI UX design · 2026</p>
-
-  <img class="case-sheet" src="cases/agri-tech.webp" alt="Case study: Grove, a service turning Earth Observation data into growing advice"
-       width="1160" height="3575" decoding="async">
-
-  <nav class="case-next">
-    <a class="btn" href="retrofit.html">Next: Retrofit</a>
-    <a class="btn btn-ghost" href="index.html#contact">Get in touch</a>
-  </nav>
+<body>
+<div class="pbar" aria-hidden="true"></div>
+<nav class="nav"><a href="index.html">Nishita Gupta</a><a class="on" href="index.html">Work</a><a href="about.html">About</a><a href="cv.html">CV</a></nav>
+<div class="shell">
+<aside class="side" aria-label="The story"><h3>The story</h3><ol><li><a href="#sv"><i>01</i>Secondary research</a></li><li><a href="#sk"><i>02</i>Stakeholders</a></li><li><a href="#s1"><i>03</i>User engagement</a></li><li><a href="#s2"><i>04</i>Synthesis</a></li><li><a href="#tp"><i>05</i>Change in direction</a></li><li><a href="#s3"><i>06</i>Designing</a></li><li><a href="#s4"><i>07</i>Landing page</a></li><li><a href="#s5"><i>08</i>Community</a></li><li><a href="#s6"><i>09</i>Companion</a></li><li><a href="#s7"><i>10</i>Home</a></li><li><a href="#s8"><i>11</i>Scan</a></li><li><a href="#s10"><i>12</i>Ecosystem</a></li><li><a href="#outcome"><i>&#10003;</i>Outcome</a></li></ol></aside>
+<main id="top">
+<p class="bc">UI UX and service design</p>
+<h1>Application of earth observation data for food system</h1>
+<p class="sub">The project explores the application of Earth Observation data in creating resilient food systems. It makes complex Earth Observation data accessible and actionable for everyday users, encouraging people to grow their own food.</p>
+<div class="strip"><div><div class="k">Role</div><div class="v">Service design<br>UI UX design</div></div><div><div class="k">Stakeholder / client</div><div class="v">Catapult satellite application</div></div><div><div class="k">Project skill</div><div class="v">AI implementation</div></div><div><div class="k">Team</div><div class="v">Individual</div></div></div>
+<div class="herow ui rv"><p class="uicap">tap a screen to jump to it</p><div class="phones"><a href="#s6"><img src="agri-tech/p-companion.webp" alt="Choose your garden companion screen of the Grove app" width="434" height="988"></a><a href="#s7"><img src="agri-tech/p-home.webp" alt="Home screen of the Grove app: Grow greener, smarter, with Your Garden, weather insight and AI Gardener" width="545" height="1261"></a><a href="#s8"><img src="agri-tech/p-scan.webp" alt="Scan a plant screen of the Grove app, with a camera view of a leaf" width="416" height="829"></a></div></div>
+<section class="glance rv" aria-label="The short version">
+<div class="gc pk"><b>The problem</b><p>Earth Observation data is rich but complex. Feeling overwhelmed, and not knowing where to begin, keeps people from growing their own food.</p></div><div class="gc ac"><b>How I solved it</b><p>Grove: a service ecosystem with a personalised starter kit, a website, a community and an app that turn Earth Observation data into simple, relevant growing advice.</p></div><div class="gc gn"><b>The outcome</b><p>A connected, beginner-friendly experience that guides people from understanding their local growing conditions to taking action.</p></div>
+</section>
+<div class="stats rv"><div class="stat"><b>5</b><span>groups of insight from the community garden visit</span></div><div class="stat"><b>6</b><span>emerging themes that shaped the design</span></div><div class="stat"><b>11</b><span>features in the connected ecosystem</span></div><div class="stat"><b>5</b><span>screens shown here: 3 app screens, 2 web pages</span></div></div>
+<div class="mc"><b>What I did</b><a href="#s4">Landing page</a><a href="#s5">Community page</a><a href="#s6">Choose companion screen</a><a href="#s7">Home screen</a><a href="#s8">Scan screen</a></div>
+<article class="step rv " id="sv" data-step><div class="sh"><div class="n" aria-hidden="true">01</div><div><p class="phase">Secondary research</p><h2>Case study: <mark>how visualisation changes what data means</mark>.</h2></div></div><p class="lead">Modern semiotics looks at how meaning is built through communication, and how representations help construct reality (Chandler, 2007; Beynon-Davies, 2009b). So the way data is drawn can change how people read the same dataset.</p><div class="screen viz rv"><figure class="vf"><img class="zoom bare" src="agri-tech/viz.webp" alt="The same US election data in three maps: a geographic map, a population cartogram and a hexagon cartogram of Electoral College votes (Worldmapper, 2024)" width="912" height="1288" loading="lazy"><span class="pin" data-n="1" style="left:6%;top:8%">1</span><span class="pin" data-n="2" style="left:5%;top:44%">2</span><span class="pin" data-n="3" style="left:10%;top:76%">3</span><figcaption>Image: Worldmapper (2024)</figcaption></figure><ol class="ann"><li data-n="1"><i>1</i><div><b>Geographic map</b><span>A simple view of state-level results. But land area does not show population or electoral weight, so some patterns stay hidden.</span></div></li><li data-n="2"><i>2</i><div><b>Population-weighted map</b><span>Each state is scaled to the number of people living there, so densely populated urban areas stand out.</span></div></li><li data-n="3"><i>3</i><div><b>Hexagon cartogram</b><span>Each hexagon is a state, sized by its Electoral College votes: another reading of the same result.</span></div></li></ol></div><div class="story"><p class="turn">The data stays the same. How it is organised and drawn turns it into information people can interpret, and then into knowledge: the DIKW framework in practice.</p></div><p class="sub3 tmh">Theories I used</p><div class="pils two"><div class="pil"><b>Semiotics</b><span>Meaning is constructed through representation, so visual choices shape how people interpret data.</span><em>Chandler, 2007; Beynon-Davies, 2009b</em></div><div class="pil"><b>Information visualization</b><span>Show data in ways that reveal patterns and support understanding, not just display information.</span><em>Tufte, 1983</em></div><div class="pil"><b>Cognitive load</b><span>People can process only so much at once, so overly complex visualisations reduce comprehension.</span><em>Sweller, 1988</em></div><div class="pil"><b>DIKW framework</b><span>Data becomes information, then knowledge, and finally informed action.</span></div></div><div class="story"><p>Together, these theories suggest that the value of Earth Observation data depends not only on its availability, but on how well it is interpreted and communicated. Advanced data visualisation can turn complex datasets into intuitive visual narratives, and help communities understand their environments and make informed decisions.</p></div></article>
+<article class="step rv " id="sk" data-step><div class="sh"><div class="n" aria-hidden="true">02</div><div><p class="phase">Stakeholders</p><h2>I engaged <mark>six stakeholder groups</mark>, from the industry to the people who use the data.</h2></div></div><p class="lead">Each group had its own engagement tool and its own question or case study.</p><div class="stk rv"><div class="sc"><div class="sch"><b>Data dashboard &amp; data visualisation</b></div><dl><div><dt>Stakeholder</dt><dd><b>Tim Rees</b><span class="role">Data Analyst, London Data Dashboard</span></dd></div><div><dt>Engagement tool</dt><dd><div class="tl"><span>Research cards</span><span>Data translation case study</span><span>Service journey walkthrough</span></div></dd></div><div><dt>Question and case study</dt><dd>How might we turn data into meaningful insights?<span class="cs">Case study: Data dashboard, data visualisation</span></dd></div></dl></div><div class="sc"><div class="sch"><b>Companies providing data &amp; data application</b></div><dl><div><dt>Stakeholder</dt><dd><b>Nidhi Tiwari</b><span class="role">Service Designer, Satellite Applications Catapult</span></dd></div><div><dt>Engagement tool</dt><dd><div class="tl"><span>Open-ended interview</span></div></dd></div><div><dt>Question and case study</dt><dd>How might food producers make better decisions informed by EO data?<span class="cs">Case study: Agri-tech projects and controlled-environment farming</span></dd></div></dl></div><div class="sc"><div class="sch"><b>Service provider for farmer</b></div><dl><div><dt>Stakeholder</dt><dd><b>Hamish Haddow</b><span class="role">Co-founder, Project Voxel</span></dd></div><div><dt>Engagement tool</dt><dd><div class="tl"><span>Semi-structured interview</span></div></dd></div><div><dt>Question and case study</dt><dd>What are farmers’ needs when adopting technology?<span class="cs">Case study: Agri-tech projects</span></dd></div></dl></div><div class="sc"><div class="sch"><b>Food community</b></div><dl><div><dt>Stakeholder</dt><dd><b>Federico Lubrani</b><span class="role">Chair, Slow Food Glasgow</span></dd></div><div><dt>Engagement tool</dt><dd><div class="tl"><span>Ice breaker</span><span>Food journey map</span></div></dd></div><div><dt>Question and case study</dt><dd>What are the community needs for food today?<span class="cs">Case study: Food growing system</span></dd></div></dl></div><div class="sc"><div class="sch"><b>Academic researcher</b></div><dl><div><dt>Stakeholder</dt><dd><b>Ann Njogu</b><span class="role">Geospatial Researcher</span></dd></div><div><dt>Engagement tool</dt><dd><div class="tl"><span>Research cards</span><span>Food journey map</span></div></dd></div><div><dt>Question and case study</dt><dd>How might we address the gap between technology and farmers?<span class="cs">Case study: Research paper on smallholder farming methods</span></dd></div></dl></div><div class="sc"><div class="sch"><b>Farmer</b></div><dl><div><dt>Stakeholder</dt><dd><b>Charles Dowding</b><span class="role">Farmer &amp; Author, No Dig Garden</span></dd></div><div><dt>Engagement tool</dt><dd><div class="tl"><span>Unstructured interview</span><span>Food growing system</span></div></dd></div><div><dt>Question and case study</dt><dd>What are the needs of smallholder farmers?<span class="cs">Case study: Partnership planting, no dig planting</span></dd></div></dl></div></div></article>
+<article class="step rv " id="s1" data-step><div class="sh"><div class="n" aria-hidden="true">03</div><div><p class="phase">User engagement</p><h2>I visited a <mark>community garden</mark> and listened to the growers.</h2></div></div><p class="lead">An in-person visit to a community garden, where I interacted with growers and collected insights from them. I then used thematic analysis to cluster the insights into emerging directions.</p><div class="res rv"><div class="pils one"><div class="pil"><b>Community garden visit</b><span>I visited a community garden in person, talked with growers and collected their insights.</span></div><div class="pil"><b>Affinity mapping</b><span>Each sticky-note colour is a different grower, so individual views stay visible while patterns appear across people.</span></div><div class="pil"><b>Four emerging themes</b><span>Thematic analysis clustered similar observations into Community knowledge, Starting to grow, Climate &amp; environment and Growing communities.</span></div></div><figure class="cl"><img class="zoom bare" src="agri-tech/cluster.webp" alt="Sticky-note insight clusters in five groups: Community knowledge, Climate environment, Starting to grow, Relation with technology and Growing communities" width="1024" height="1382" loading="lazy"></figure></div><div class="story"><p class="turn">Growers need more than plant-specific advice; they also value shared knowledge, support for beginners, climate-responsive information and tools that strengthen rather than replace growing communities.</p></div></article>
+<article class="step rv " id="s2" data-step><div class="sh"><div class="n" aria-hidden="true">04</div><div><p class="phase">Synthesis</p><h2>Six <mark>emerging themes</mark> turned insights into design directions.</h2></div></div><p class="lead">This is the overall synthesis of all the information and data collected from the interviews and engagements. I used thematic mapping to connect insights across the stakeholder ecosystem, uncovering user needs alongside the barriers providers face in making EO resources accessible and usable.</p><div class="themes rv"><div class="th"><small>Accessibility</small><b>An easily accessible form of information can be useful</b><em>Reduce barriers to access information</em></div><div class="th"><small>Literacy</small><b>Technology literacy is more important than innovation</b><em>Easy to interpret information</em></div><div class="th"><small>Understanding</small><b>Understanding the information is more important than information</b><em>Translate complex information rather than showing data</em></div><div class="th"><small>Trust</small><b>Lack of trust in advanced technology and information</b><em>Make information transparent, contextual and reliable</em></div><div class="th"><small>Existing knowledge</small><b>Technology cannot replace situated knowledge</b><em>Incorporate community knowledge rather than replacing it</em></div><div class="th"><small>Adoption</small><b>Use of technology</b><em>Technology can be useful when used in context</em></div></div><div class="story"><p class="turn">This helped me identify gaps between data availability and its practical application.</p></div></article>
+<article class="step rv " id="tp" data-step><div class="sh"><div class="n" aria-hidden="true">05</div><div><p class="phase">Turning point</p><h2>Research <mark>changed the direction</mark> of the project.</h2></div></div><p class="lead">Desk research and stakeholder engagement challenged my initial assumptions about the role of Earth Observation (EO) data in agriculture. I initially believed that the opportunity was to increase the use of EO data within agricultural practices.</p><div class="drpath rv"><svg viewBox="0 0 876 500" aria-hidden="true" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M0.0 429.0L3.2 428.9L6.1 428.6L8.6 428.2L10.9 427.6L13.0 427.0L14.8 426.2L16.6 425.3L18.3 424.3L19.9 423.1L21.5 421.9L23.1 420.4L24.7 418.8L26.3 417.0L27.9 415.0L29.6 412.8L31.2 410.5L32.9 408.0L34.7 405.4L36.4 402.7L38.2 399.8L40.1 396.8L42.1 393.7L44.2 390.6L46.3 387.4L48.6 384.2L51.1 381.0L53.8 377.7L56.7 374.5L59.8 371.3L63.2 368.2L66.9 365.3L70.8 362.5L75.1 360.0L79.6 357.7L84.5 355.7L89.5 354.0L94.8 352.7L100.4 351.8L106.1 351.2L112.0 351.0L118.4 350.7L124.2 349.8L129.6 348.4L134.5 346.6L139.2 344.2L143.7 341.3L148.1 338.0L152.3 334.0L156.5 329.6L160.6 324.6L164.5 319.1L168.4 313.1L172.1 306.7L175.8 299.8L179.4 292.6L182.9 285.1L186.3 277.4L189.8 269.4L193.2 261.3L196.6 253.0L200.0 244.6L203.6 236.2L207.2 227.8L210.9 219.4L214.8 211.1L218.9 202.9L223.2 194.9L227.8 187.0L232.7 179.3L238.0 172.0L243.8 164.9L250.0 158.2L256.7 152.0L264.1 146.3L272.0 141.3L280.6 137.0L289.7 133.5L299.3 131.0L309.5 129.5L320.0 129.0L330.4 129.5L340.3 130.8L349.8 133.1L358.8 136.2L367.2 140.0L375.2 144.6L382.5 149.8L389.3 155.5L395.6 161.6L401.4 168.1L406.7 174.9L411.7 181.9L416.4 189.2L420.7 196.6L424.8 204.1L428.8 211.7L432.5 219.4L436.1 227.1L439.7 234.7L443.1 242.3L446.5 249.9L449.9 257.2L453.4 264.5L456.8 271.5L460.3 278.3L463.8 284.7L467.4 290.9L471.1 296.6L474.9 302.0L478.8 307.0L482.8 311.4L486.9 315.4L491.2 319.0L495.5 322.0L500.0 324.7L504.8 326.8L509.9 328.6L515.4 329.9L521.4 330.7L528.0 331.0L534.3 330.7L540.1 329.8L545.3 328.4L550.2 326.4L554.9 324.0L559.4 321.0L563.8 317.5L568.0 313.3L572.2 308.6L576.3 303.4L580.3 297.6L584.2 291.3L587.9 284.5L591.6 277.3L595.2 269.8L598.7 261.9L602.2 253.8L605.6 245.5L609.0 236.9L612.5 228.3L615.9 219.6L619.4 210.8L623.0 202.0L626.8 193.3L630.6 184.6L634.7 176.1L639.0 167.7L643.6 159.5L648.5 151.5L653.8 143.9L659.5 136.5L665.7 129.6L672.4 123.1L679.7 117.2L687.7 111.9L696.3 107.4L705.4 103.8L715.2 101.1L725.4 99.5L736.0 99.0L740.9 98.9L745.4 98.6L749.5 98.2L753.3 97.7L756.8 97.0L760.0 96.2L762.9 95.3L765.6 94.4L768.1 93.3L770.4 92.2L772.6 91.0L774.8 89.7L776.8 88.4L778.9 86.9L780.9 85.3L783.0 83.6L785.0 81.8L787.2 79.9L789.3 77.8L791.6 75.7L794.0 73.5L796.4 71.2L799.1 68.8L801.8 66.4L804.8 64.0L807.9 61.6L811.2 59.1L814.8 56.8L818.5 54.5L822.5 52.4L826.8 50.3L831.3 48.4L836.0 46.8L841.0 45.3L846.2 44.0L851.6 42.9L857.3 42.1L863.3 41.5L869.5 41.1L876.0 41.0" stroke="#D2E6CD"/><path d="M0.0 443.0L4.1 442.9L7.9 442.5L11.5 441.9L14.8 441.1L17.8 440.1L20.7 438.9L23.4 437.5L25.9 436.0L28.3 434.3L30.6 432.5L32.8 430.5L34.9 428.4L36.9 426.1L38.9 423.7L40.8 421.2L42.7 418.5L44.6 415.8L46.4 413.0L48.2 410.2L50.1 407.3L51.9 404.3L53.8 401.4L55.8 398.4L57.8 395.4L59.9 392.5L62.1 389.6L64.4 386.8L66.9 384.1L69.5 381.4L72.3 378.9L75.3 376.5L78.5 374.2L81.9 372.2L85.5 370.4L89.3 368.8L93.4 367.5L97.7 366.4L102.2 365.6L107.0 365.2L112.0 365.0L119.8 364.6L127.0 363.5L133.8 361.8L140.2 359.4L146.1 356.4L151.8 352.8L157.1 348.6L162.2 344.0L167.1 338.8L171.7 333.1L176.1 326.9L180.3 320.4L184.3 313.5L188.2 306.2L192.0 298.7L195.6 291.0L199.2 283.0L202.7 274.9L206.1 266.6L209.5 258.3L213.0 250.0L216.5 241.7L220.0 233.4L223.6 225.2L227.4 217.2L231.3 209.3L235.4 201.7L239.7 194.3L244.3 187.2L249.2 180.4L254.3 174.1L259.9 168.1L265.8 162.7L272.1 157.8L278.9 153.5L286.2 149.8L293.9 146.9L302.1 144.8L310.8 143.4L320.0 143.0L329.1 143.4L337.7 144.6L345.9 146.5L353.6 149.2L360.8 152.5L367.6 156.4L373.9 160.9L379.9 165.8L385.4 171.2L390.6 177.1L395.5 183.2L400.1 189.7L404.4 196.5L408.5 203.5L412.5 210.6L416.2 218.0L419.9 225.4L423.4 233.0L426.9 240.5L430.4 248.1L433.8 255.7L437.2 263.1L440.7 270.5L444.3 277.8L447.9 284.8L451.6 291.6L455.5 298.2L459.5 304.5L463.7 310.4L468.1 315.9L472.7 321.1L477.5 325.8L482.6 330.1L488.0 333.8L493.6 337.1L499.6 339.8L506.0 342.0L512.8 343.7L520.2 344.7L528.0 345.0L535.8 344.6L543.0 343.5L549.7 341.6L556.1 339.1L562.0 336.0L567.7 332.3L573.0 327.9L578.1 323.0L583.0 317.6L587.6 311.6L592.0 305.2L596.2 298.4L600.3 291.1L604.2 283.5L607.9 275.7L611.6 267.5L615.1 259.2L618.6 250.7L622.1 242.1L625.5 233.4L628.9 224.7L632.4 216.0L636.0 207.4L639.6 198.9L643.4 190.5L647.3 182.3L651.4 174.3L655.7 166.6L660.2 159.2L665.1 152.1L670.2 145.5L675.8 139.3L681.7 133.6L688.0 128.5L694.8 123.9L702.1 120.1L709.9 117.1L718.1 114.8L726.8 113.5L736.0 113.0L741.4 112.9L746.5 112.6L751.3 112.1L755.7 111.5L759.8 110.7L763.7 109.7L767.2 108.6L770.6 107.4L773.8 106.1L776.7 104.7L779.6 103.2L782.2 101.6L784.8 99.9L787.3 98.1L789.7 96.2L792.0 94.3L794.3 92.2L796.6 90.2L798.9 88.1L801.2 85.9L803.5 83.7L805.9 81.5L808.4 79.3L810.9 77.1L813.5 74.9L816.3 72.7L819.2 70.6L822.3 68.6L825.5 66.7L828.9 64.8L832.5 63.1L836.3 61.5L840.4 60.1L844.7 58.8L849.2 57.7L854.0 56.7L859.0 56.0L864.4 55.4L870.0 55.1L876.0 55.0" stroke="#8CC79B"/><path d="M0.0 457.0L5.0 456.8L9.8 456.4L14.3 455.6L18.6 454.5L22.7 453.2L26.5 451.6L30.1 449.8L33.5 447.8L36.7 445.5L39.7 443.1L42.5 440.6L45.1 437.9L47.6 435.2L49.9 432.4L52.1 429.5L54.2 426.6L56.2 423.6L58.2 420.6L60.1 417.7L61.9 414.7L63.8 411.8L65.6 409.0L67.4 406.2L69.3 403.5L71.2 400.8L73.1 398.3L75.1 395.9L77.1 393.6L79.2 391.5L81.4 389.5L83.7 387.7L86.1 386.0L88.6 384.5L91.3 383.1L94.2 381.9L97.2 380.9L100.5 380.1L104.1 379.5L107.9 379.1L112.0 379.0L121.2 378.6L129.9 377.2L138.1 375.1L145.8 372.2L153.1 368.5L159.9 364.2L166.2 359.3L172.1 353.9L177.7 347.9L182.8 341.6L187.7 334.8L192.3 327.7L196.6 320.3L200.7 312.7L204.6 304.8L208.4 296.8L212.0 288.6L215.5 280.3L219.0 272.0L222.5 263.7L225.9 255.4L229.3 247.1L232.8 239.0L236.4 231.0L240.0 223.3L243.8 215.8L247.7 208.5L251.7 201.6L255.9 195.1L260.3 188.9L264.9 183.2L269.8 178.0L274.9 173.4L280.2 169.2L285.9 165.6L291.8 162.6L298.2 160.2L305.0 158.5L312.2 157.4L320.0 157.0L327.8 157.3L335.2 158.3L342.0 160.0L348.4 162.2L354.4 164.9L360.0 168.2L365.4 171.9L370.5 176.2L375.3 180.9L379.9 186.1L384.3 191.6L388.5 197.5L392.5 203.8L396.4 210.4L400.1 217.2L403.7 224.2L407.3 231.5L410.8 238.9L414.2 246.3L417.6 253.9L421.1 261.5L424.6 269.0L428.1 276.6L431.8 284.0L435.5 291.4L439.5 298.5L443.6 305.5L447.9 312.3L452.5 318.8L457.4 324.9L462.6 330.8L468.1 336.2L474.1 341.1L480.4 345.6L487.2 349.5L494.4 352.8L502.1 355.5L510.3 357.4L518.9 358.6L528.0 359.0L537.2 358.5L545.9 357.2L554.1 354.9L561.9 351.9L569.2 348.1L576.0 343.5L582.3 338.4L588.2 332.7L593.8 326.5L598.9 319.9L603.8 312.8L608.3 305.4L612.6 297.7L616.7 289.7L620.6 281.5L624.4 273.1L628.0 264.6L631.6 256.0L635.1 247.3L638.5 238.6L641.9 229.9L645.4 221.3L648.9 212.8L652.4 204.5L656.1 196.3L659.8 188.5L663.7 180.9L667.8 173.6L672.0 166.8L676.4 160.4L681.0 154.4L685.9 149.0L691.0 144.1L696.3 139.7L702.0 136.0L707.9 132.9L714.3 130.4L721.0 128.5L728.2 127.4L736.0 127.0L742.0 126.9L747.6 126.6L753.0 126.0L758.0 125.3L762.8 124.3L767.3 123.2L771.6 121.9L775.7 120.5L779.5 118.9L783.1 117.2L786.5 115.3L789.7 113.4L792.8 111.4L795.7 109.3L798.5 107.1L801.1 104.9L803.6 102.7L806.1 100.5L808.5 98.3L810.8 96.1L813.1 93.9L815.4 91.8L817.7 89.8L820.0 87.7L822.3 85.8L824.7 83.9L827.2 82.1L829.8 80.4L832.4 78.8L835.3 77.3L838.2 75.9L841.4 74.6L844.8 73.4L848.3 72.3L852.2 71.3L856.3 70.5L860.7 69.9L865.5 69.4L870.6 69.1L876.0 69.0" stroke="#2F7D4F"/><path d="M0.0 471.0L5.9 470.8L11.6 470.2L17.2 469.3L22.5 468.0L27.5 466.3L32.4 464.3L36.9 462.0L41.2 459.5L45.1 456.7L48.8 453.8L52.2 450.7L55.3 447.5L58.2 444.3L60.9 441.0L63.4 437.8L65.7 434.6L67.8 431.4L69.9 428.3L71.9 425.2L73.8 422.2L75.6 419.3L77.3 416.6L79.1 414.0L80.8 411.5L82.4 409.2L84.1 407.0L85.7 405.0L87.3 403.2L88.9 401.6L90.5 400.1L92.1 398.9L93.7 397.7L95.4 396.7L97.2 395.8L99.0 395.0L101.1 394.4L103.4 393.8L105.9 393.4L108.8 393.1L112.0 393.0L122.5 392.5L132.7 391.0L142.3 388.5L151.4 385.0L160.0 380.7L167.9 375.7L175.3 370.0L182.0 363.8L188.2 357.1L194.0 350.0L199.3 342.7L204.2 335.0L208.8 327.1L213.1 319.1L217.2 310.9L221.1 302.6L224.8 294.2L228.4 285.8L232.0 277.4L235.4 269.0L238.8 260.7L242.2 252.6L245.7 244.6L249.1 236.9L252.6 229.4L256.2 222.2L259.9 215.3L263.6 208.9L267.5 202.9L271.4 197.4L275.5 192.4L279.7 188.0L283.9 184.0L288.3 180.7L292.8 177.8L297.5 175.4L302.4 173.6L307.8 172.2L313.6 171.3L320.0 171.0L326.6 171.3L332.6 172.1L338.1 173.4L343.2 175.2L348.0 177.3L352.5 180.0L356.8 183.0L361.1 186.6L365.2 190.6L369.2 195.0L373.1 200.0L376.9 205.4L380.6 211.1L384.2 217.3L387.7 223.7L391.2 230.5L394.6 237.5L398.1 244.8L401.5 252.1L404.9 259.7L408.3 267.3L411.9 274.9L415.5 282.6L419.2 290.3L423.2 297.9L427.3 305.4L431.6 312.8L436.3 320.1L441.3 327.1L446.6 333.9L452.4 340.4L458.7 346.5L465.5 352.2L472.8 357.4L480.8 362.0L489.2 365.8L498.2 368.9L507.7 371.2L517.6 372.5L528.0 373.0L538.6 372.5L548.8 370.9L558.6 368.2L567.7 364.6L576.3 360.1L584.3 354.8L591.6 348.9L598.3 342.4L604.5 335.5L610.2 328.1L615.5 320.5L620.4 312.5L625.0 304.3L629.3 295.9L633.4 287.4L637.2 278.7L641.0 270.0L644.6 261.2L648.1 252.4L651.5 243.7L655.0 235.1L658.4 226.5L661.8 218.2L665.3 210.1L668.8 202.2L672.4 194.7L676.1 187.5L679.8 180.7L683.7 174.4L687.7 168.6L691.8 163.4L696.0 158.7L700.2 154.5L704.6 151.0L709.1 148.0L713.8 145.6L718.7 143.6L723.9 142.2L729.7 141.3L736.0 141.0L742.5 140.9L748.7 140.5L754.7 139.9L760.4 139.1L765.8 138.0L771.0 136.7L776.0 135.2L780.7 133.6L785.2 131.7L789.5 129.6L793.5 127.5L797.2 125.2L800.8 122.9L804.1 120.4L807.2 118.0L810.2 115.6L812.9 113.2L815.6 110.8L818.0 108.5L820.4 106.3L822.7 104.2L824.8 102.1L827.0 100.2L829.0 98.4L831.1 96.7L833.1 95.1L835.2 93.6L837.2 92.3L839.4 91.0L841.6 89.8L843.9 88.7L846.4 87.6L849.1 86.7L852.0 85.8L855.2 85.0L858.7 84.3L862.5 83.8L866.6 83.4L871.1 83.1L876.0 83.0" stroke="#1B4332"/></svg><ol class="drsl"><li class="drs" style="--x:12.79%;--y:74.40%"><small>1. Initial brief</small><b>Limited application of Earth Observation data in agriculture</b></li><li class="drs" style="--x:36.53%;--y:30.00%"><small>2. What I learnt</small><b>Research revealed that EO data is widely available and increasingly applied through satellite-based services</b></li><li class="drs" style="--x:60.27%;--y:70.40%"><small>3. What I changed</small><b>Making existing EO data more accessible, understandable, and actionable for smallholder farmers and food producers</b></li><li class="drs" style="--x:84.02%;--y:24.00%"><small>4. Project implication</small><b>This evolution redefined both who I am designing for and what I am designing</b></li></ol></div><div class="drgrid rv"><div><p class="drh">Research identified several barriers</p><div class="drbar"><ul><li>Limited accessibility and interpretation of data</li><li>Low technology and data literacy</li><li>Resistance to technology adoption</li><li>Limitations of EO for smallholder farming</li><li>Policies and commercial systems primarily supporting larger producers</li></ul></div></div><div><p class="drh">Theories that support these findings</p><div class="pils one"><div class="pil"><b>Value of Information theory</b><span>Data only creates value when it can be interpreted and applied to improve decision-making.</span><em>Macauley, 2006</em></div><div class="pil"><b>Data Literacy theory</b><span>The ability to understand and use data is as important as the availability of the data itself.</span><em>Koltay, 2014; Gummer and Mandinach, 2015</em></div></div></div></div><div class="story"><p class="turn">Rather than creating new technology, the project now focuses on improving the translation of existing EO data into meaningful information that supports everyday decision-making.</p></div></article>
+<article class="step rv " id="s3" data-step><div class="sh"><div class="n" aria-hidden="true">06</div><div><p class="phase">Designing</p><h2><mark>Grove</mark>: a starter kit that makes the first step easy.</h2></div></div><p class="lead">Grove is a service ecosystem that helps people take their first step towards food resilience using Earth Observation data.</p><div class="duo rv"><img class="zoom" src="agri-tech/flatlay.webp" alt="A Gardening Starter Kit laid out on a wooden table: a Grow Guide card, seed packets, peat pots, twine and hand tools" width="1400" height="788" loading="lazy"><img class="zoom" src="agri-tech/kit.webp" alt="The open Grove starter kit box with seed packets, pots, a grow guide and garden tools" width="1394" height="1084" loading="lazy"></div><div class="story"><p class="turn">The service addresses a key barrier to getting started: feeling overwhelmed by complex information and not knowing where to begin.</p><p>Grove acts as an enabler, translating Earth Observation data into simple, relevant and actionable growing advice. Through a personalised starter kit, users are guided from understanding their local growing conditions to taking action, making food growing easier to start.</p></div></article>
+<article class="step rv " id="s4" data-step><div class="sh"><div class="n" aria-hidden="true">07</div><div><p class="phase">Screen 1: landing page</p><h2>One page that says <mark>what is in the box</mark>.</h2></div></div><p class="lead">The website explains the starter kit on a single screen, so a beginner sees what they get and what to do next.</p><div class="screen web rv"><div class="plate"><div class="bw"><div class="bar"><i></i><i></i><i></i></div><div class="pw"><img class="zoom" src="agri-tech/landing.webp" alt="The Grove landing page: Everything you need. One box. with six benefits, a Build my kit button and a photo of the open starter kit" width="1600" height="684" loading="lazy"><span class="pin" data-n="1" style="left:74%;top:7%">1</span><span class="pin" data-n="2" style="left:53%;top:31%">2</span><span class="pin" data-n="3" style="left:48%;top:69%">3</span><span class="pin" data-n="4" style="left:22%;top:81.5%">4</span><span class="pin" data-n="5" style="left:80%;top:52%">5</span></div></div></div><ol class="ann"><li data-n="1"><i>1</i><div><b>Simple navigation</b><span>How it works, What you’ll grow, The kit and Community, with Sign in and a Find what I can grow button.</span></div></li><li data-n="2"><i>2</i><div><b>One clear promise</b><span>“Everything you need. One box.” ends the hunt for seeds and tools from five different places.</span></div></li><li data-n="3"><i>3</i><div><b>Six benefits</b><span>Personalised seed packets, eco pots and plant labels, photo tracking cards, QR-linked care guides, beginner-friendly tools and step-by-step instructions.</span></div></li><li data-n="4"><i>4</i><div><b>One main action</b><span>A single coral button: Build my kit, from £29.</span></div></li><li data-n="5"><i>5</i><div><b>The kit itself</b><span>A photo of the open box, with a note that the kit includes 3 plants.</span></div></li></ol></div></article>
+<article class="step rv " id="s5" data-step><div class="sh"><div class="n" aria-hidden="true">08</div><div><p class="phase">Screen 2: community page</p><h2>A community page built on <mark>real people and real impact</mark>.</h2></div></div><p class="lead">Grove creates opportunities for growers to connect, share existing knowledge and grow together.</p><div class="screen web rv"><div class="plate"><div class="bw"><div class="bar"><i></i><i></i><i></i></div><div class="pw"><img class="zoom" src="agri-tech/community.webp" alt="The Grove community page: Together we’re growing something big, with four impact figures, a testimonial and two ways to join" width="1300" height="1040" loading="lazy"><span class="pin" data-n="1" style="left:80%;top:20%">1</span><span class="pin" data-n="2" style="left:50%;top:28%">2</span><span class="pin" data-n="3" style="left:16%;top:44%">3</span><span class="pin" data-n="4" style="left:85%;top:45%">4</span></div></div></div><ol class="ann"><li data-n="1"><i>1</i><div><b>One shared headline</b><span>“Together we’re growing something big.” with “Real people. Real food. Real impact.” beneath it.</span></div></li><li data-n="2"><i>2</i><div><b>Impact in four numbers</b><span>48,000+ meals grown this season, £2.4M saved on food bills, 12,400 growers across the UK and 8.2T CO₂ saved this year.</span></div></li><li data-n="3"><i>3</i><div><b>Real stories</b><span>A short testimonial from Emma in Manchester, who grows tomatoes and herbs.</span></div></li><li data-n="4"><i>4</i><div><b>Two ways to join</b><span>Start an allotment with your community, or join the growing community, each with a single link.</span></div></li></ol></div><div class="story"><p>As participation increases, users can form local groups, exchange growing insights and work collectively towards larger community initiatives. The service could support communities in identifying underutilised land that could be transformed into green spaces.</p><p>It could also help gather ground-level observations and food-production data, creating evidence that communities can use to support research or potential funding applications.</p></div></article>
+<article class="step rv " id="s6" data-step><div class="sh"><div class="n" aria-hidden="true">09</div><div><p class="phase">Screen 3: choose a companion</p><h2>A <mark>friendly plant companion</mark> to start with.</h2></div></div><p class="lead">Before anything technical, the app asks people to pick a plant pal that will guide them.</p><div class="screen rv"><div class="plate"><div class="pw"><img class="zoom" src="agri-tech/p-companion.webp" alt="Choose your garden companion screen: four plant characters, Pip, Ivy, Pearl and Moss, with a Choose avatar button" width="434" height="988" loading="lazy"><span class="pin" data-n="1" style="left:89%;top:16%">1</span><span class="pin" data-n="2" style="left:90%;top:47%">2</span><span class="pin" data-n="3" style="left:51%;top:30%">3</span><span class="pin" data-n="4" style="left:92%;top:84%">4</span><span class="pin" data-n="5" style="left:92%;top:93%">5</span></div></div><ol class="ann"><li data-n="1"><i>1</i><div><b>A friendly question</b><span>“Choose your garden companion”, with one line to explain: pick the plant pal that will guide your growing journey.</span></div></li><li data-n="2"><i>2</i><div><b>Four companions</b><span>Pip, Ivy, Pearl and Moss, each a plant character with a one-line personality: Cheerful helper, Gentle grower, Keep growing and Calm companion.</span></div></li><li data-n="3"><i>3</i><div><b>A clear selected state</b><span>The chosen companion gets a dark outline and a tick.</span></div></li><li data-n="4"><i>4</i><div><b>A first hello</b><span>A chat bubble from the chosen plant: “Hi, I’m Pip. I’ll help you grow.”</span></div></li><li data-n="5"><i>5</i><div><b>One main action</b><span>A single dark green Choose avatar button.</span></div></li></ol></div></article>
+<article class="step rv " id="s7" data-step><div class="sh"><div class="n" aria-hidden="true">10</div><div><p class="phase">Screen 4: home</p><h2>Home shows <mark>your garden first</mark>, then the advice around it.</h2></div></div><p class="lead">One screen holds the scan action, the plants, the weather and the AI Gardener, with five tabs to move around.</p><div class="screen rv"><div class="plate"><div class="pw"><img class="zoom" src="agri-tech/p-home.webp" alt="Home screen of the Grove app with a Grow greener, smarter banner, Your Garden, weather insight and AI Gardener cards" width="545" height="1261" loading="lazy"><span class="pin" data-n="1" style="left:91%;top:20%">1</span><span class="pin" data-n="2" style="left:62%;top:9%">2</span><span class="pin" data-n="3" style="left:93%;top:48%">3</span><span class="pin" data-n="4" style="left:93%;top:66%">4</span><span class="pin" data-n="5" style="left:93%;top:79%">5</span><span class="pin" data-n="6" style="left:50%;top:90%">6</span></div></div><ol class="ann"><li data-n="1"><i>1</i><div><b>A banner with one action</b><span>“Grow greener, smarter.” with a Scan a Plant button over a photo of a seedling.</span></div></li><li data-n="2"><i>2</i><div><b>Local weather</b><span>A small chip with the city and temperature, for example Glasgow, 16°C.</span></div></li><li data-n="3"><i>3</i><div><b>Your Garden</b><span>Plant cards with a photo, how long each has grown and a progress bar: Cherry Tomatoes (3 weeks in), Sweet Basil (just planted) and Strawberries (2 weeks in).</span></div></li><li data-n="4"><i>4</i><div><b>Weather insight</b><span>Advice tied to the forecast: “Light rain expected tomorrow – perfect for your plants!”</span></div></li><li data-n="5"><i>5</i><div><b>AI Gardener</b><span>A dark green card with a progress line and a prediction: “In 3 weeks, expect your first harvest.”</span></div></li><li data-n="6"><i>6</i><div><b>Five tabs</b><span>Garden, Scan, Shop, Learn and Profile.</span></div></li></ol></div></article>
+<article class="step rv " id="s8" data-step><div class="sh"><div class="n" aria-hidden="true">11</div><div><p class="phase">Screen 5: scan a plant</p><h2>Scanning a plant takes <mark>one photo</mark>.</h2></div></div><p class="lead">A camera view with a Plant and Disease switch turns a photo into growing advice.</p><div class="screen rv"><div class="plate"><div class="pw"><img class="zoom" src="agri-tech/p-scan.webp" alt="Scan a plant screen: a camera view of a leaf with corner guides, a Plant and Disease switch and a shutter button" width="416" height="829" loading="lazy"><span class="pin" data-n="1" style="left:90%;top:14%">1</span><span class="pin" data-n="2" style="left:92%;top:40%">2</span><span class="pin" data-n="3" style="left:94%;top:80%">3</span><span class="pin" data-n="4" style="left:68%;top:89%">4</span></div></div><ol class="ann"><li data-n="1"><i>1</i><div><b>Say what to do</b><span>“Scan a plant”, with “Take a photo to identify your plant and get growing advice.”</span></div></li><li data-n="2"><i>2</i><div><b>A framed view</b><span>The camera fills the screen, with corner guides that frame the leaf.</span></div></li><li data-n="3"><i>3</i><div><b>Two modes</b><span>A switch between Plant and Disease.</span></div></li><li data-n="4"><i>4</i><div><b>One big shutter</b><span>A large round button, with the last photo on the left and a camera flip on the right.</span></div></li></ol></div></article>
+<article class="step rv " id="s10" data-step><div class="sh"><div class="n" aria-hidden="true">12</div><div><p class="phase">A connected ecosystem</p><h2>The kit, the app and the community work as <mark>one connected ecosystem</mark>.</h2></div></div><p class="lead">Eleven features connect scanning, care, weather, community and shopping.</p><figure class="eco rv"><img class="zoom" src="agri-tech/ecosystem.webp" alt="The Grove app screens together: Choose your garden companion, the Garden home screen, Scan a plant, and the Today, This week, Looks healthy and Calendar cards" width="1536" height="1024" loading="lazy"></figure><ol class="feats rv"><li><i>1</i><span>Direct plant scanning for quick, actionable insights</span></li><li><i>2</i><span>Simple, accessible navigation with minimal steps</span></li><li><i>3</i><span>Watering reminders and fixed-care schedules</span></li><li><i>4</i><span>Weather alerts based on your plants</span></li><li><i>5</i><span>Track watering streaks and growing progress</span></li><li><i>6</i><span>My Grove Garden to manage all your plants</span></li><li><i>7</i><span>Personalised tips and tricks based on what you grow</span></li><li><i>8</i><span>Community space to connect and share</span></li><li><i>9</i><span>Impact tracking to see your contribution</span></li><li><i>10</i><span>Shop and expand your growing setup</span></li><li><i>11</i><span>Custom avatars to personalise the experience</span></li></ol></article>
+<section class="outc rv" id="outcome" data-step>
+<p class="lab">Outcome</p>
+<h2><mark>Complex data</mark> became simple advice a beginner can act on.</h2>
+<p class="lead" style="margin-top:14px">Grove connects a starter kit, a website, a community and an app, so people can go from understanding their local growing conditions to growing their own food.</p>
+<div class="ocards"><div class="oc"><i>01</i><b>Data into advice</b><span>Earth Observation data is translated into simple, relevant and actionable growing advice.</span></div><div class="oc"><i>02</i><b>A first step that feels small</b><span>A personalised starter kit removes the overwhelm of not knowing where to begin.</span></div><div class="oc"><i>03</i><b>Growing together</b><span>Local groups, shared insights and community evidence that could support research or funding applications.</span></div></div>
+<nav class="next"><a class="btn" href="retrofit.html">Next: Retrofit</a><a class="btn g" href="mailto:nishita02102@gmail.com">Get in touch</a></nav>
+</section>
 </main>
-<script type="module" src="cursor.js"></script>
+</div>
+<script>const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(e=>io.observe(e));
+const steps=$$('[data-step]'),links=$$('.side a'),ol=$('.side ol'),bar=$('.pbar');let tick=false;
+function spy(){tick=false;const y=innerHeight*.4;let cur=-1;
+ steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)cur=i});
+ links.forEach((a,i)=>{a.classList.toggle('on',i===cur);a.classList.toggle('done',i<cur)});
+ if(ol)ol.style.setProperty('--prog',cur<0?0:cur/Math.max(1,links.length-1));
+ const d=document.documentElement,m=d.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')';}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true});addEventListener('resize',spy);spy();
+$$('.screen').forEach(sc=>{const pins=$$('.pin',sc),rows=$$('.ann li',sc);
+ const set=(n,on)=>{pins.forEach(p=>p.classList.toggle('on',on&&p.dataset.n===n));rows.forEach(r=>r.classList.toggle('on',on&&r.dataset.n===n))};
+ [...pins,...rows].forEach(x=>{x.addEventListener('mouseenter',()=>set(x.dataset.n,true));x.addEventListener('mouseleave',()=>set(x.dataset.n,false))});});
+/* click a picture to see it full size */
+const lb=document.createElement('div');lb.className='lb';lb.hidden=true;lb.innerHTML='<button type="button" aria-label="Close picture">&times;</button><img alt="">';document.body.appendChild(lb);
+const lbi=$('img',lb);
+const openLb=im=>{lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;lb.hidden=false;lb.scrollTop=0};
+const closeLb=()=>{lb.hidden=true;lbi.removeAttribute('src')};
+$$('img.zoom').forEach(im=>{im.tabIndex=0;im.addEventListener('click',()=>openLb(im));im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(im)}})});
+lb.addEventListener('click',closeLb);addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb()});
+</script>
+<script src="surfer-runner.js" defer></script>
 </body>
 </html>
