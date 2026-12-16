@@ -222,6 +222,30 @@ html.in-work .cursor { opacity: 0 !important; }
 .sk-timeline .what b { display: block; font-weight: 500; font-size: clamp(13px, 1.25vw, 18px); }
 .sk-timeline .what i { font-style: normal; color: var(--ink-soft); font-size: 0.9em; }
 
+/* desktop: title, timeline, cliff and waves all fit in one screen. The type is sized from what is
+   left of the screen height after the title and the waves, and the empty sky at the top of the
+   picture is simply cropped. */
+@media (min-width: 861px) {
+  #skills {
+    --pt: clamp(64px, 10vh, 110px);                             /* clear of the nav */
+    --pb: calc(var(--sk-art-h) * 0.14 + 8px);                   /* the waves along the bottom */
+    --tf: clamp(32px, min(5.2vw, 7.4vh), 76px);                 /* title size */
+    --gm: clamp(20px, 5.2vh, 60px);                              /* air between the title and the first row */
+    --avail: calc(100svh - var(--pt) - var(--pb) - var(--tf) * 1.03 - var(--gm));
+    --tl: clamp(10.5px, min(1.25vw, calc(var(--avail) / 26.2)), 18px);   /* the timeline is about 26 lines of type tall */
+    min-height: 100vh;
+    min-height: max(100svh, calc(var(--sk-art-h) * 0.66));      /* never so short that the cliff top is cut off */
+    padding-top: var(--pt);
+    padding-bottom: var(--pb);
+  }
+  #skills .sk-title { max-width: none; white-space: nowrap; font-size: var(--tf); margin-bottom: 0; }
+  #skills .sk-grid { margin-top: var(--gm); }
+  .sk-timeline { gap: clamp(3px, 0.8vh, 12px); font-size: var(--tl); }
+  .sk-timeline .yr, .sk-timeline .what b { font-size: 1em; }
+  .sk-timeline .yr { font-size: 1.04em; }
+  .sk-timeline .what { font-size: 1em; }
+}
+
 @media (max-width: 860px) {
   /* phones: the picture is cropped to the cliff and waves, and the words sit above its cliff top */
   #skills {
