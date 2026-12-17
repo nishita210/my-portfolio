@@ -254,6 +254,12 @@ body.showmine .step:not(.has-mine)>:is(.split,.duo,.hs,.dual,.pils,.ofig,.themes
 @media(max-width:700px){.wf{overflow-x:auto;-webkit-overflow-scrolling:touch}.wf img{min-width:640px}}
 .oc i{font:700 44px/1 Figtree,system-ui,sans-serif;opacity:1;display:block;margin-bottom:6px}
 .refs{font-size:13px;line-height:1.7;color:var(--sl);margin:26px 0 0;word-break:break-word}
+/* click a render to see it full size */
+.evs img.zoom{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(14,24,50,.86);overflow:auto;padding:clamp(14px,4vw,40px);cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{display:block;margin:0 auto;width:min(1600px,100%);height:auto;border-radius:12px;background:#fff}
+.lb button{position:fixed;right:16px;top:12px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:600 22px/1 Figtree;cursor:pointer;z-index:2}
 .refs a{color:var(--sl)}
 
 @media(min-width:700px){main .sub{text-align:justify;text-justify:inter-word}}
@@ -322,7 +328,7 @@ body.showmine .step:not(.has-mine)>:is(.split,.duo,.hs,.dual,.pils,.ofig,.themes
 <article class="step rv" id="s7" data-step>
 <div class="sh"><div class="n" aria-hidden="true">07</div><div><p class="phase">The redesign</p><h2>The result is a <mark>future-ready service experience</mark>.</h2></div></div>
 <p class="lead">A safer, smarter and future-ready experience for customers and employees across every touchpoint.</p>
-<div class="evs rv" style="--cols:1fr;margin-bottom:16px"><figure class="" style="margin:0"><img src="gas-station/night.webp" alt="The redesigned station at night, with a lit green and red canopy, a totem with the IGL sun symbol and the Shantipath waiting area" width="1700" height="965" loading="lazy"></figure></div><div class="icg rv"><div class="ic"><img src="gas-station/i-brand.webp" alt="" width="70" height="70" loading="lazy"><div><b>Branding</b><span>Consistent and strategic brand presence, increasing recall value.</span></div></div><div class="ic"><img src="gas-station/i-station.webp" alt="" width="70" height="70" loading="lazy"><div><b>Station design</b><span>Improved station visibility by totem redesign, and a comfortable, inclusive waiting area.</span></div></div><div class="ic"><img src="gas-station/i-info.webp" alt="" width="70" height="70" loading="lazy"><div><b>Information and sign boards</b><span>Live waiting time displayed on a digital board, with key services and updates on a static display.</span></div></div><div class="ic"><img src="gas-station/i-office2.webp" alt="" width="70" height="70" loading="lazy"><div><b>Office redesign</b><span>Improved office space with lockers and better facilities for employees.</span></div></div><div class="ic"><img src="gas-station/i-safety.webp" alt="" width="70" height="70" loading="lazy"><div><b>Safety</b><span>Added protective barriers and lane identification to improve safety and visibility.</span></div></div></div>
+<div class="evs rv" style="--cols:1fr;margin-bottom:16px"><figure style="margin:0"><img class="zoom" src="gas-station/night.webp" alt="The redesigned station at night, with a lit green and red canopy, a totem with the IGL sun symbol and the Shantipath waiting area" width="1700" height="965" loading="lazy"></figure></div><div class="evs rv" style="--cols:1fr 1fr;margin-bottom:16px"><figure style="margin:0"><img class="zoom" src="gas-station/render-overview.webp" alt="A render of the redesigned CNG station by day: a yellow, red and green canopy with the IGL sun symbol, numbered fuelling lanes, a totem showing the CNG rate and services, and a customer area on the right" width="1776" height="1002" loading="lazy"></figure><figure style="margin:0"><img class="zoom" src="gas-station/render-entry.webp" alt="A render of the station entry: a green ENTRY sign showing the CNG rate, a boundary wall with posters and an important contacts board, flag-shaped light poles and lane markings on the paving" width="1776" height="1002" loading="lazy"></figure><figure style="margin:0"><img class="zoom" src="gas-station/render-exit-ev.webp" alt="A render looking towards the exit: a green THANK YOU and EXIT sign, a green leaf wall with the words Powering Dreams, the canopy, and a glass EV ZONE office with a yellow EV charger" width="1776" height="1002" loading="lazy"></figure><figure style="margin:0"><img class="zoom" src="gas-station/render-shantipath.webp" alt="A render of the Shantipath waiting area: a green and yellow pavilion with a tree growing through its roof, a seated visitor, planters and the ENTRY sign beside it" width="1776" height="1002" loading="lazy"></figure></div><div class="icg rv"><div class="ic"><img src="gas-station/i-brand.webp" alt="" width="70" height="70" loading="lazy"><div><b>Branding</b><span>Consistent and strategic brand presence, increasing recall value.</span></div></div><div class="ic"><img src="gas-station/i-station.webp" alt="" width="70" height="70" loading="lazy"><div><b>Station design</b><span>Improved station visibility by totem redesign, and a comfortable, inclusive waiting area.</span></div></div><div class="ic"><img src="gas-station/i-info.webp" alt="" width="70" height="70" loading="lazy"><div><b>Information and sign boards</b><span>Live waiting time displayed on a digital board, with key services and updates on a static display.</span></div></div><div class="ic"><img src="gas-station/i-office2.webp" alt="" width="70" height="70" loading="lazy"><div><b>Office redesign</b><span>Improved office space with lockers and better facilities for employees.</span></div></div><div class="ic"><img src="gas-station/i-safety.webp" alt="" width="70" height="70" loading="lazy"><div><b>Safety</b><span>Added protective barriers and lane identification to improve safety and visibility.</span></div></div></div>
 
 </article>
 
@@ -363,6 +369,14 @@ var r=document.createRange();r.selectNodeContents(h);var rs=r.getClientRects(),a
 for(var i=0;i<rs.length;i++){a=Math.min(a,rs[i].left);b=Math.max(b,rs[i].right)}
 if(b>a)s.style.maxWidth=Math.round(b-a)+'px'}
 fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
+/* click a render to see it full size */
+(function(){var im=document.querySelectorAll('img.zoom');if(!im.length)return;
+var lb=document.createElement('div');lb.className='lb';lb.hidden=true;lb.innerHTML='<button type="button" aria-label="Close picture">&times;</button><img alt="">';document.body.appendChild(lb);
+var li=lb.querySelector('img');
+function open(i){li.src=i.currentSrc||i.src;li.alt=i.alt;lb.hidden=false;lb.scrollTop=0}
+function close(){lb.hidden=true;li.removeAttribute('src')}
+im.forEach(function(i){i.tabIndex=0;i.addEventListener('click',function(){open(i)});i.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}})});
+lb.addEventListener('click',close);addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close()})})();
 </script>
 <script src="surfer-runner.js" defer></script>
 </body>
